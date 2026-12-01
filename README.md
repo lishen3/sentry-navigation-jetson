@@ -95,7 +95,7 @@ bash jetson/run_sim.sh route 91
 bash jetson/run_sim.sh check
 ```
 
-录包和诊断保存在解压工作区的 `evidence/` 下；运行输出会显示本轮记录位置。首次 Jetson 运行先检查 GUI 和日志，再判断路线、速度与关停是否正常。
+录包和诊断默认保存在 `~/.local/state/icd27_sentry/navigation_route_runs/` 下；若设置 `XDG_STATE_HOME` 则使用该目录。运行输出会显示本轮记录位置，目录内含 `bag/` 和 `diagnostics/index.html`。也可用 `SENTRY_ROUTE_LOG_ROOT` 指定空间充足的 SSD 目录。首次 Jetson 运行先检查 GUI 和日志，再判断路线、速度与关停是否正常。
 
 ## 模型和迁移范围
 
