@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "archive": "/home/piaosen/文档/ChatGPT/shaobing/sentry_navigation_project/deployment_packages/sentry-navigation-0.6.0-jetson-orin-nx16g.tar.gz",
+  "bytes": 425395094,
+  "sha256": "b2f05e78f113779ab2272fb8d4966c37f4d13278ea8f6f7715e730712c0d37f7",
+  "files_verified": 2370,
+  "base_release": "v0.6.0",
+  "target": "Jetson Orin NX16GB ARM64 simulation",
+  "contains_desktop_build_install_log": false,
+  "contains_raw_run_data": false,
+  "runtime_packages": 39,
+  "target_compiled": false,
+  "target_run": false
+}

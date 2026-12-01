@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "runtime_packages": 39,
+  "package_names": [
+    "fake_vel_transform",
+    "icd2027sentry_gazebo_simulator",
+    "icd2027sentry_gz_resources",
+    "icd2027sentry_mission_manager",
+    "icd2027sentry_nav",
+    "icd2027sentry_nav2_plugins",
+    "icd2027sentry_nav_bringup",
+    "icd2027sentry_navigation_interfaces",
+    "icd2027sentry_navigation_monitor",
+    "icd2027sentry_omni_pid_pursuit_controller",
+    "icd2027sentry_robot_description",
+    "icd2027sentry_teleop_twist_joy",
+    "ign_sim_pointcloud_tool",
+    "livox_ros_driver2",
+    "loam_interface",
+    "nav2_rviz_plugins",
+    "point_lio",
+    "pointcloud_to_laserscan",
+    "rmoss_base",
+    "rmoss_cam",
+    "rmoss_core",
+    "rmoss_gz_base",
+    "rmoss_gz_bridge",
+    "rmoss_gz_cam",
+    "rmoss_gz_plugins",
+    "rmoss_interfaces",
+    "rmoss_projectile_motion",
+    "rmoss_util",
+    "ros_gz_bridge",
+    "sdformat_tools",
+    "sensor_scan_generation",
+    "sentry_description_100086",
+    "sentry_description_native",
+    "sentry_native_saved_assembly",
+    "sentry_runtime_components",
+    "sentry_sensor_description",
+    "small_gicp_relocalization",
+    "terrain_analysis",
+    "terrain_analysis_ext"
+  ],
+  "only_compatibility_source_changes": [
+    "src/icd27_sentry-20261029/tools/sentry_vm_simulation.sh",
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/localization_launch.py",
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/slam_launch.py",
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/bringup_launch.py"
+  ],
+  "all_control_model_map_profile_source_bytes_equal_to_v0_6_0": true,
+  "arm64_libusb_resolution_cases": [
+    "bringup_launch.py",
+    "localization_launch.py",
+    "slam_launch.py"
+  ],
+  "renderer_mock_cases": [
+    {
+      "case": "native",
+      "expected_exit": 0,
+      "actual_exit": 0
+    },
+    {
+      "case": "software",
+      "expected_exit": 1,
+      "actual_exit": 1
+    }
+  ],
+  "host_x86_refused": true,
+  "arm64_SDK_ELF_machine": 183,
+  "target_compiled": false,
+  "target_run": false,
+  "scope": "Host validation of portable source/package/command contracts;not Jetson hardware acceptance"
+}

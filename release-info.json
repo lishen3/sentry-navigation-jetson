@@ -1,0 +1,12 @@
+{
+  "repository": "lishen3/sentry-navigation-jetson",
+  "tag": "v0.6.0-jetson.1",
+  "base_navigation_version": "v0.6.0",
+  "archive": "sentry-navigation-0.6.0-jetson-orin-nx16g.tar.gz",
+  "bytes": 425395094,
+  "sha256": "b2f05e78f113779ab2272fb8d4966c37f4d13278ea8f6f7715e730712c0d37f7",
+  "target": "Jetson Orin NX 16GB / aarch64 / Ubuntu 22.04 / ROS 2 Humble / Gazebo Fortress 6",
+  "target_compiled": false,
+  "target_run": false,
+  "distribution": "full workspace in named release asset; repository contains deployment documentation and verification metadata"
+}

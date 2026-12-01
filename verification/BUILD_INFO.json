@@ -1,0 +1,39 @@
+{
+  "base_release": "v0.6.0",
+  "base_commit": "9f78a31fb26d039251378bc09f4fa8865df0bcda",
+  "variant": "jetson-orin-nx16g-simulation-source",
+  "target_arch": "aarch64",
+  "target_os": "Ubuntu22.04",
+  "ros": "humble",
+  "gazebo": "Fortress6",
+  "sdk_arm64_included": true,
+  "excluded_sdk": "src/icd27_sentry-20261029/livox_ros_driver2/Livox-SDK2/lib/amd64",
+  "changes": {
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/bringup_launch.py": {
+      "base_sha256": "4e1b9363c0b25a606a7aa33f1504c9e56cf3906510b54033baba2c976db5f081",
+      "jetson_sha256": "05750434c1d400aed2c7f399002e95518e4ed6512cdbba9196d3a6fc4a20c6fa"
+    },
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/localization_launch.py": {
+      "base_sha256": "c276446db6d20ebcc363db1bc8621011c5c4eaec5706f4306616727ab43a66b5",
+      "jetson_sha256": "193dd03891147b8a9d504d2be8c8b03dfea238628c76954d6b0ed6284f093fe2"
+    },
+    "src/icd27_sentry-20261029/icd2027sentry_nav_bringup/launch/slam_launch.py": {
+      "base_sha256": "e01e48d37dd564cfb3a42c3552406d95b6e8e044c9267fb481d640b4baf50a57",
+      "jetson_sha256": "3af37bb88f9a2f708976be3b7fe2a17fc1c8fe246aa5ed73e7a396546b39db76"
+    },
+    "src/icd27_sentry-20261029/tools/sentry_vm_simulation.sh": {
+      "base_sha256": "dfb88dbdb14f56fdbbc0a2b8d5579ac575d11a2f060eaaba2f93ba4dcf1cec68",
+      "jetson_sha256": "83c3204b5f3781557972ba078fa8256b1a3616df1c623cd9533bd2c0fad0a36f"
+    }
+  },
+  "navigation_localization_model_parameters_unchanged": true,
+  "target_build_performed": false,
+  "target_simulation_performed": false,
+  "base_x86_five_laps_not_claimed_for_jetson": true,
+  "ELF_inventory": [
+    {
+      "file": "src/icd27_sentry-20261029/livox_ros_driver2/Livox-SDK2/lib/arm64/liblivox_lidar_sdk_shared.so",
+      "machine": 183
+    }
+  ]
+}
