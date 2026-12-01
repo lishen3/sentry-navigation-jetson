@@ -837,7 +837,7 @@
   "native_target_camera_verified": false,
   "added_files": {
     ".gitignore": {
-      "sha256": "3de0c22bfbeb687d3dae5d528fac2faf4df43f3ed9f87157ac3411116b87f908"
+      "sha256": "b166a950eb9c37ea838cd02a053b9d219a9708ab02623c0ae7d93f766b45d582"
     },
     "README.md": {
       "sha256": "33c357c0e9e42bbae4a49430966e8f22d90c206c5d0131a3213c50a0b6a7051a"
@@ -853,9 +853,6 @@
     },
     "jetson/install_dependencies.sh": {
       "sha256": "011b7956bd2ad6e555bd660f4faae73e3c6d3445fbc5db38578317b13bcab5f7"
-    },
-    "logs/2026-12-01_20-33-15.log": {
-      "sha256": "4f04081939db29e54162de4f18ac9b0f911ff7eff88edaf2bc273e7dfa0f0012"
     },
     "scripts/env.sh": {
       "sha256": "94bf08d17b85d06778e40218e6a75d2a974a6c9e1167cfa27ecd8b83c004322d"
