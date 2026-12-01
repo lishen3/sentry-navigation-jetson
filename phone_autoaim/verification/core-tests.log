@@ -1,0 +1,42 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 13 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from HsvLightbars
+[ RUN      ] HsvLightbars.HueBoundariesAndLowSaturation
+[       OK ] HsvLightbars.HueBoundariesAndLowSaturation (0 ms)
+[ RUN      ] HsvLightbars.EmptyAndTiedVotesDoNotBecomeRed
+[       OK ] HsvLightbars.EmptyAndTiedVotesDoNotBecomeRed (0 ms)
+[ RUN      ] HsvLightbars.RoiRefinementUsesLocalColorsAndValueThreshold
+[       OK ] HsvLightbars.RoiRefinementUsesLocalColorsAndValueThreshold (5 ms)
+[----------] 3 tests from HsvLightbars (5 ms total)
+
+[----------] 9 tests from TongjiCore
+[ RUN      ] TongjiCore.PhoneGeometryPnPInOpticalMeters
+[       OK ] TongjiCore.PhoneGeometryPnPInOpticalMeters (2 ms)
+[ RUN      ] TongjiCore.TrackingPredictionAndBallisticAimAtTenHz
+[2026-12-01 20:33:15.754] [warning] [Tracker] Large dt: 0.700s
+[       OK ] TongjiCore.TrackingPredictionAndBallisticAimAtTenHz (7 ms)
+[ RUN      ] TongjiCore.GravityTrajectoryAndUnreachableTarget
+[       OK ] TongjiCore.GravityTrajectoryAndUnreachableTarget (0 ms)
+[ RUN      ] TongjiCore.SingleAndTwoPlateAssociation
+[       OK ] TongjiCore.SingleAndTwoPlateAssociation (1 ms)
+[ RUN      ] TongjiCore.StandaloneBoardDoesNotOrbitAnInventedRobotCenter
+[       OK ] TongjiCore.StandaloneBoardDoesNotOrbitAnInventedRobotCenter (1 ms)
+[ RUN      ] TongjiCore.ShooterNeedsFeedbackAlignmentAndConfirmedCommand
+[       OK ] TongjiCore.ShooterNeedsFeedbackAlignmentAndConfirmedCommand (2 ms)
+[ RUN      ] TongjiCore.MovingGimbalTranslationAndRotationPnP
+[       OK ] TongjiCore.MovingGimbalTranslationAndRotationPnP (1 ms)
+[ RUN      ] TongjiCore.SimulationAgeAndMuzzleOriginAreTranslationInvariant
+[       OK ] TongjiCore.SimulationAgeAndMuzzleOriginAreTranslationInvariant (10 ms)
+[ RUN      ] TongjiCore.RenderedColorRequiresTwoBrightConsistentLightbars
+[       OK ] TongjiCore.RenderedColorRequiresTwoBrightConsistentLightbars (0 ms)
+[----------] 9 tests from TongjiCore (24 ms total)
+
+[----------] 1 test from JetsonCpu
+[ RUN      ] JetsonCpu.ClassifierRunsOnnxAndUnsupportedBackendFailsClearly
+[       OK ] JetsonCpu.ClassifierRunsOnnxAndUnsupportedBackendFailsClearly (4 ms)
+[----------] 1 test from JetsonCpu (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 13 tests from 3 test suites ran. (33 ms total)
+[  PASSED  ] 13 tests.

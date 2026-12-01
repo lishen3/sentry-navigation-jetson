@@ -1,0 +1,24 @@
+/**:
+  ros__parameters:
+    use_sim_time: false
+    camera_name: front_industrial_camera
+    debug: true
+    # 0 red / 1 blue / 2 both. Never pair one red light with one blue light.
+    detect_color: 2
+    expected_armor_type: small
+    pnp.small_width_mm: 135.0
+    pnp.small_height_mm: 55.0
+    binary_thres: 160
+    color_difference_threshold: 0
+    classifier_threshold: 0.7
+    ignore_classes: [negative]
+    light.min_ratio: 0.1
+    light.max_ratio: 0.4
+    light.max_angle: 40.0
+    light.min_contour_points: 5
+    armor.min_light_ratio: 0.7
+    armor.min_small_center_distance: 0.8
+    armor.max_small_center_distance: 3.2
+    armor.min_large_center_distance: 3.2
+    armor.max_large_center_distance: 5.5
+    armor.max_angle: 35.0

@@ -1,0 +1,36 @@
+# Camera K/D and model dimensions are filled from actual CameraInfo/profile at startup.
+# Bench reference: camera upright, optical-to-forward/left/up, camera and virtual muzzle colocated.
+enemy_color: blue
+device: CPU
+yolo_name: yolo11
+min_confidence: 0.7
+threshold: 150
+max_angle_error: 45
+min_lightbar_ratio: 1.5
+max_lightbar_ratio: 20
+min_lightbar_length: 8
+min_armor_ratio: 1
+max_armor_ratio: 5
+max_side_ratio: 1.5
+max_rectangular_error: 25
+roi: {x: 0, y: 0, width: 640, height: 640}
+use_roi: false
+min_detect_count: 5
+max_temp_lost_count: 5
+outpost_max_temp_lost_count: 15
+max_frame_dt: 0.5
+single_plate_mode: false
+yaw_offset: 0
+pitch_offset: 0
+comming_angle: 60
+leaving_angle: 20
+high_speed_delay_time: 0.015
+low_speed_delay_time: 0.015
+decision_speed: 8
+first_tolerance: 3
+second_tolerance: 2
+judge_distance: 2
+auto_fire: true
+R_gimbal2imubody: [1,0,0,0,1,0,0,0,1]
+R_camera2gimbal: [0,0,1,-1,0,0,0,-1,0]
+t_camera2gimbal: [0,0,0]

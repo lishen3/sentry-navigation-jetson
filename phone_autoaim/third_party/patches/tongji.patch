@@ -1,0 +1,529 @@
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.cpp
+@@ -34,2 +34,3 @@
+-  bool to_now)
+-{
++  bool to_now, double processing_age, const Eigen::Vector3d & origin)
++{
++  debug_aim_point.valid = false; debug_fly_time = 0;
+@@ -41 +42 @@
+-    target.ekf_x()[7] > decision_speed_ ? high_speed_delay_time_ : low_speed_delay_time_;
++    std::abs(target.ekf_x()[7]) > decision_speed_ ? high_speed_delay_time_ : low_speed_delay_time_;
+@@ -49 +50 @@
+-    dt = tools::delta_time(std::chrono::steady_clock::now(), timestamp) + delay_time;
++    dt = (processing_age >= 0 ? processing_age : tools::delta_time(std::chrono::steady_clock::now(), timestamp)) + delay_time;
+@@ -61 +62 @@
+-  auto aim_point0 = choose_aim_point(target);
++  auto aim_point0 = choose_aim_point(target, origin);
+@@ -68 +69 @@
+-  Eigen::Vector3d xyz0 = aim_point0.xyza.head(3);
++  Eigen::Vector3d xyz0 = aim_point0.xyza.head(3) - origin;
+@@ -90 +91 @@
+-    auto aim_point = choose_aim_point(iteration_target[iter]);
++    auto aim_point = choose_aim_point(iteration_target[iter], origin);
+@@ -97 +98 @@
+-    Eigen::Vector3d xyz = aim_point.xyza.head(3);
++    Eigen::Vector3d xyz = aim_point.xyza.head(3) - origin;
+@@ -117,0 +119,7 @@
++  if (!converged) {
++    debug_aim_point.valid = false;
++    return {false, false, 0, 0};
++  }
++
++  debug_fly_time = current_traj.fly_time;
++
+@@ -119 +127 @@
+-  Eigen::Vector3d final_xyz = debug_aim_point.xyza.head(3);
++  Eigen::Vector3d final_xyz = debug_aim_point.xyza.head(3) - origin;
+@@ -125,20 +133 @@
+-io::Command Aimer::aim(
+-  std::list<Target> targets, std::chrono::steady_clock::time_point timestamp, double bullet_speed,
+-  io::ShootMode shoot_mode, bool to_now)
+-{
+-  double yaw_offset;
+-  if (shoot_mode == io::left_shoot && left_yaw_offset_.has_value()) {
+-    yaw_offset = left_yaw_offset_.value();
+-  } else if (shoot_mode == io::right_shoot && right_yaw_offset_.has_value()) {
+-    yaw_offset = right_yaw_offset_.value();
+-  } else {
+-    yaw_offset = yaw_offset_;
+-  }
+-
+-  auto command = aim(targets, timestamp, bullet_speed, to_now);
+-  command.yaw = command.yaw - yaw_offset_ + yaw_offset;
+-
+-  return command;
+-}
+-
+-AimPoint Aimer::choose_aim_point(const Target & target)
++AimPoint Aimer::choose_aim_point(const Target & target, const Eigen::Vector3d & origin)
+@@ -153 +142 @@
+-  auto center_yaw = std::atan2(ekf_x[2], ekf_x[0]);
++  auto center_yaw = std::atan2(ekf_x[2] - origin.y(), ekf_x[0] - origin.x());
+@@ -163 +152 @@
+-  if (std::abs(target.ekf_x()[8]) <= 2 && target.name != ArmorName::outpost) {
++  if (std::abs(target.ekf_x()[7]) <= 2 && target.name != ArmorName::outpost) {
+@@ -211 +200 @@
+-}  // namespace auto_aim
+\ No newline at end of file
++}  // namespace auto_aim
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.hpp
+@@ -8 +7,0 @@
+-#include "io/cboard.hpp"
+@@ -24 +23,2 @@
+-  AimPoint debug_aim_point;
++  AimPoint debug_aim_point{false, Eigen::Vector4d::Zero()};
++  double debug_fly_time = 0;
+@@ -28 +28,2 @@
+-    bool to_now = true);
++    bool to_now = true, double processing_age = -1,
++    const Eigen::Vector3d & origin = Eigen::Vector3d::Zero());
+@@ -30,3 +30,0 @@
+-  io::Command aim(
+-    std::list<Target> targets, std::chrono::steady_clock::time_point timestamp, double bullet_speed,
+-    io::ShootMode shoot_mode, bool to_now = true);
+@@ -45 +43 @@
+-  AimPoint choose_aim_point(const Target & target);
++  AimPoint choose_aim_point(const Target & target, const Eigen::Vector3d & origin);
+@@ -50 +48 @@
+-#endif  // AUTO_AIM__AIMER_HPP
+\ No newline at end of file
++#endif  // AUTO_AIM__AIMER_HPP
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/armor.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/armor.hpp
+@@ -94 +94,2 @@
+-  ArmorPriority priority;
++  ArmorPriority priority = ArmorPriority::third;
++  bool color_refined = false;
+@@ -100,0 +102,2 @@
++  Eigen::Vector3d xyz_in_camera;  // adapter output, meters
++  Eigen::Matrix3d R_armor2camera;  // raw PnP rotation before world-yaw refinement
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.cpp
+@@ -14 +14 @@
+-    ovmodel, "AUTO", ov::hint::performance_mode(ov::hint::PerformanceMode::LATENCY));
++    ovmodel, yaml["device"].as<std::string>(), ov::hint::performance_mode(ov::hint::PerformanceMode::LATENCY));
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.cpp
+@@ -27,0 +28 @@
++  use_hsv_preprocessing_ = yaml["use_hsv_preprocessing"] && yaml["use_hsv_preprocessing"].as<bool>();
+@@ -35,3 +36,8 @@
+-  // 彩色图转灰度图
+-  cv::Mat gray_img;
+-  cv::cvtColor(bgr_img, gray_img, cv::COLOR_BGR2GRAY);
++  cv::Mat hsv_img, threshold_img;
++  if (use_hsv_preprocessing_) {
++    // Convert once for this frame; contour color votes reuse the same HSV.
++    cv::cvtColor(bgr_img, hsv_img, cv::COLOR_BGR2HSV);
++    cv::extractChannel(hsv_img, threshold_img, 2);
++  } else {
++    cv::cvtColor(bgr_img, threshold_img, cv::COLOR_BGR2GRAY);
++  }
+@@ -41,2 +47,2 @@
+-  cv::threshold(gray_img, binary_img, threshold_, 255, cv::THRESH_BINARY);
+-  cv::imshow("binary_img", binary_img);
++  cv::threshold(threshold_img, binary_img, threshold_, 255, cv::THRESH_BINARY);
++  if (debug_) cv::imshow("binary_img", binary_img);
+@@ -57 +63,2 @@
+-    lightbar.color = get_color(bgr_img, contour);
++    lightbar.color = get_color(use_hsv_preprocessing_ ? hsv_img : bgr_img, contour);
++    if (use_hsv_preprocessing_ && lightbar.color == Color::extinguish) continue;
+@@ -159,3 +166,7 @@
+-  // 彩色图转灰度图
+-  cv::Mat gray_img;
+-  cv::cvtColor(armor_roi, gray_img, cv::COLOR_BGR2GRAY);
++  cv::Mat hsv_img, threshold_img;
++  if (use_hsv_preprocessing_) {
++    cv::cvtColor(armor_roi, hsv_img, cv::COLOR_BGR2HSV);
++    cv::extractChannel(hsv_img, threshold_img, 2);
++  } else {
++    cv::cvtColor(armor_roi, threshold_img, cv::COLOR_BGR2GRAY);
++  }
+@@ -164 +175 @@
+-  cv::threshold(gray_img, binary_img, threshold_, 255, cv::THRESH_BINARY);
++  cv::threshold(threshold_img, binary_img, threshold_, 255, cv::THRESH_BINARY);
+@@ -178 +189,3 @@
+-    lightbar.color = get_color(bgr_img, contour);
++    // findContours returns ROI-local points, so sample this ROI's colors.
++    lightbar.color = get_color(use_hsv_preprocessing_ ? hsv_img : armor_roi, contour);
++    if (use_hsv_preprocessing_ && lightbar.color == Color::extinguish) continue;
+@@ -279,2 +292,18 @@
+-Color Detector::get_color(const cv::Mat & bgr_img, const std::vector<cv::Point> & contour) const
+-{
++Color hsv_lightbar_color(const cv::Mat & hsv_img, const std::vector<cv::Point> & contour)
++{
++  CV_Assert(hsv_img.type() == CV_8UC3);
++  int red_count = 0, blue_count = 0;
++  for (const auto & point : contour) {
++    const auto pixel = hsv_img.at<cv::Vec3b>(point);
++    const int h = pixel[0], s = pixel[1];
++    if (s < 60) continue;
++    if (h <= 10 || h >= 170) ++red_count;
++    else if (h >= 100 && h <= 130) ++blue_count;
++  }
++  if (red_count == blue_count) return Color::extinguish;
++  return blue_count > red_count ? Color::blue : Color::red;
++}
++
++Color Detector::get_color(const cv::Mat & color_img, const std::vector<cv::Point> & contour) const
++{
++  if (use_hsv_preprocessing_) return hsv_lightbar_color(color_img, contour);
+@@ -284,2 +313,2 @@
+-    red_sum += bgr_img.at<cv::Vec3b>(point)[2];
+-    blue_sum += bgr_img.at<cv::Vec3b>(point)[0];
++    red_sum += color_img.at<cv::Vec3b>(point)[2];
++    blue_sum += color_img.at<cv::Vec3b>(point)[0];
+@@ -491 +520 @@
+-}  // namespace auto_aim
+\ No newline at end of file
++}  // namespace auto_aim
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.hpp
+@@ -13,0 +14,4 @@
++
++// hsv_img is CV_8UC3, H in [0,179]; contour coordinates are local to it.
++// No red/blue evidence or tied votes return extinguish (unknown), never red.
++Color hsv_lightbar_color(const cv::Mat & hsv_img, const std::vector<cv::Point> & contour);
+@@ -38,0 +43 @@
++  bool use_hsv_preprocessing_;
+@@ -49 +54 @@
+-  Color get_color(const cv::Mat & bgr_img, const std::vector<cv::Point> & contour) const;
++  Color get_color(const cv::Mat & color_img, const std::vector<cv::Point> & contour) const;
+@@ -62 +67 @@
+-#endif  // AUTO_AIM__DETECTOR_HPP
+\ No newline at end of file
++#endif  // AUTO_AIM__DETECTOR_HPP
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.cpp
+@@ -21 +21 @@
+-  const std::list<auto_aim::Target> & targets, const Eigen::Vector3d & gimbal_pos)
++  const std::list<auto_aim::Target> & targets, const Eigen::Vector3d & gimbal_pos, const Eigen::Vector3d & origin)
+@@ -25,2 +25,2 @@
+-  auto target_x = targets.front().ekf_x()[0];
+-  auto target_y = targets.front().ekf_x()[2];
++  auto target_x = targets.front().ekf_x()[0] - origin.x();
++  auto target_y = targets.front().ekf_x()[2] - origin.y();
+@@ -33,0 +34 @@
++    std::abs(gimbal_pos[1] - last_command_.pitch) < tolerance &&
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.hpp
+@@ -18 +18 @@
+-    const std::list<auto_aim::Target> & targets, const Eigen::Vector3d & gimbal_pos);
++    const std::list<auto_aim::Target> & targets, const Eigen::Vector3d & gimbal_pos, const Eigen::Vector3d & origin = Eigen::Vector3d::Zero());
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.cpp
+@@ -30,0 +31,10 @@
++  const double sw = yaml["small_width_m"] ? yaml["small_width_m"].as<double>() : SMALL_ARMOR_WIDTH;
++  const double sh = yaml["small_height_m"] ? yaml["small_height_m"].as<double>() : LIGHTBAR_LENGTH;
++  const double bw = yaml["big_width_m"] ? yaml["big_width_m"].as<double>() : BIG_ARMOR_WIDTH;
++  const double bh = yaml["big_height_m"] ? yaml["big_height_m"].as<double>() : LIGHTBAR_LENGTH;
++  if (!(sw > 0 && sh > 0 && bw > 0 && bh > 0)) throw std::invalid_argument("Invalid model size");
++  auto points = [](double w, double h) {return std::vector<cv::Point3f>{
++    {0, float(w/2), float(h/2)}, {0, float(-w/2), float(h/2)},
++    {0, float(-w/2), float(-h/2)}, {0, float(w/2), float(-h/2)}};};
++  small_points_ = points(sw, sh); big_points_ = points(bw, bh);
++  armor_pitch_rad_ = (yaml["armor_pitch_deg"] ? yaml["armor_pitch_deg"].as<double>() : 15.) * CV_PI / 180.;
+@@ -58 +68 @@
+-    (armor.type == ArmorType::big) ? BIG_ARMOR_POINTS : SMALL_ARMOR_POINTS;
++    (armor.type == ArmorType::big) ? big_points_ : small_points_;
+@@ -61 +71 @@
+-  cv::solvePnP(
++  if (!cv::solvePnP(
+@@ -63 +73,2 @@
+-    cv::SOLVEPNP_IPPE);
++    cv::SOLVEPNP_SQPNP) || !cv::checkRange(cv::Mat(tvec)) || tvec[2] <= 0)
++    throw std::runtime_error("Invalid PnP pose");
+@@ -66,0 +78 @@
++  armor.xyz_in_camera = xyz_in_camera;
+@@ -68 +80 @@
+-  armor.xyz_in_world = R_gimbal2world_ * armor.xyz_in_gimbal;
++  armor.xyz_in_world = R_gimbal2world_ * armor.xyz_in_gimbal + t_gimbal2world_;
+@@ -73,0 +86 @@
++  armor.R_armor2camera = R_armor2camera;
+@@ -96 +109 @@
+-  auto pitch = (name == ArmorName::outpost) ? -15.0 * CV_PI / 180.0 : 15.0 * CV_PI / 180.0;
++  auto pitch = (name == ArmorName::outpost) ? -15.0 * CV_PI / 180.0 : armor_pitch_rad_;
+@@ -113 +126 @@
+-    R_camera2gimbal_.transpose() * (R_gimbal2world_.transpose() * t_armor2world - t_camera2gimbal_);
++    R_camera2gimbal_.transpose() * (R_gimbal2world_.transpose() * (t_armor2world - t_gimbal2world_) - t_camera2gimbal_);
+@@ -124 +137 @@
+-  const auto & object_points = (type == ArmorType::big) ? BIG_ARMOR_POINTS : SMALL_ARMOR_POINTS;
++  const auto & object_points = (type == ArmorType::big) ? big_points_ : small_points_;
+@@ -133 +146 @@
+-    (armor.type == ArmorType::big) ? BIG_ARMOR_POINTS : SMALL_ARMOR_POINTS;
++    (armor.type == ArmorType::big) ? big_points_ : small_points_;
+@@ -136 +149 @@
+-  cv::solvePnP(
++  if (!cv::solvePnP(
+@@ -138 +151,2 @@
+-    cv::SOLVEPNP_IPPE);
++    cv::SOLVEPNP_IPPE) || !cv::checkRange(cv::Mat(tvec)) || tvec[2] <= 0)
++    throw std::runtime_error("Invalid PnP pose");
+@@ -141,0 +156 @@
++  armor.xyz_in_camera = xyz_in_camera;
+@@ -143 +158 @@
+-  armor.xyz_in_world = R_gimbal2world_ * armor.xyz_in_gimbal;
++  armor.xyz_in_world = R_gimbal2world_ * armor.xyz_in_gimbal + t_gimbal2world_;
+@@ -148,0 +164 @@
++  armor.R_armor2camera = R_armor2camera;
+@@ -178 +194 @@
+-    R_camera2gimbal_.transpose() * (R_gimbal2world_.transpose() * t_armor2world - t_camera2gimbal_);
++    R_camera2gimbal_.transpose() * (R_gimbal2world_.transpose() * (t_armor2world - t_gimbal2world_) - t_camera2gimbal_);
+@@ -269 +285 @@
+-  Eigen::Vector3d t_world2camera = -R_camera2gimbal_.transpose() * t_camera2gimbal_;
++  Eigen::Vector3d t_world2camera = -R_world2camera * t_gimbal2world_ - R_camera2gimbal_.transpose() * t_camera2gimbal_;
+@@ -293 +309 @@
+-}  // namespace auto_aim
+\ No newline at end of file
++}  // namespace auto_aim
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.hpp
+@@ -19,0 +20,2 @@
++  void set_gimbal_position(const Eigen::Vector3d & position) { t_gimbal2world_ = position; }
++  Eigen::Vector3d gimbal_position() const { return t_gimbal2world_; }
+@@ -30,0 +33,2 @@
++  std::vector<cv::Point3f> small_points_, big_points_;
++  double armor_pitch_rad_;
+@@ -36,0 +41 @@
++  Eigen::Vector3d t_gimbal2world_ = Eigen::Vector3d::Zero();
+@@ -48 +53 @@
+-#endif  // AUTO_AIM__SOLVER_HPP
+\ No newline at end of file
++#endif  // AUTO_AIM__SOLVER_HPP
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/target.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/target.cpp
+@@ -3,0 +4 @@
++#include <algorithm>
+@@ -158,3 +159,3 @@
+-  // 取前3个distance最小的装甲板
+-  for (int i = 0; i < 3; i++) {
+-    const auto & xyza = xyza_i_list[i].first;
++  // Single phone plate / two-plate balance models have fewer than three candidates.
++  for (std::size_t i = 0; i < std::min<std::size_t>(3, xyza_i_list.size()); i++) {
++    const auto & xyza = xyza_i_list.at(i).first;
+@@ -166 +167 @@
+-      id = xyza_i_list[i].second;
++      id = xyza_i_list.at(i).second;
+@@ -242,0 +244 @@
++  if (armor_num_==1 && ekf_.x[8]==0. && ekf_.x.allFinite()) return false;
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.cpp
+@@ -5,0 +6,2 @@
++#include <cmath>
++#include <stdexcept>
+@@ -26,0 +29,7 @@
++  max_frame_dt_ = yaml["max_frame_dt"] ? yaml["max_frame_dt"].as<double>() : 0.1;
++  auto k = yaml["camera_matrix"].as<std::vector<double>>();
++  image_center_ = cv::Point2f(k.at(2), k.at(5));
++  single_plate_mode_ = yaml["single_plate_mode"] && yaml["single_plate_mode"].as<bool>();
++  single_plate_radius_ = yaml["single_plate_radius_m"] ? yaml["single_plate_radius_m"].as<double>() : .2;
++  if (!std::isfinite(single_plate_radius_) || single_plate_radius_<0 || single_plate_radius_>=.5)
++    throw std::runtime_error("Invalid single-plate latent radius");
+@@ -38 +47 @@
+-  if (state_ != "lost" && dt > 0.1) {
++  if (state_ != "lost" && dt > max_frame_dt_) {
+@@ -43 +52 @@
+-  armors.remove_if([&](const auto_aim::Armor & a) { return a.color != enemy_color_; });
++  if (use_enemy_color) armors.remove_if([&](const auto_aim::Armor & a) { return a.color != enemy_color_; });
+@@ -53,2 +62,2 @@
+-  armors.sort([](const Armor & a, const Armor & b) {
+-    cv::Point2f img_center(1440 / 2, 1080 / 2);  // TODO
++  armors.sort([this](const Armor & a, const Armor & b) {
++    const auto & img_center = image_center_;
+@@ -96,82 +104,0 @@
+-}
+-
+-std::tuple<omniperception::DetectionResult, std::list<Target>> Tracker::track(
+-  const std::vector<omniperception::DetectionResult> & detection_queue, std::list<Armor> & armors,
+-  std::chrono::steady_clock::time_point t, bool use_enemy_color)
+-{
+-  omniperception::DetectionResult switch_target{std::list<Armor>(), t, 0, 0};
+-  omniperception::DetectionResult temp_target{std::list<Armor>(), t, 0, 0};
+-  if (!detection_queue.empty()) {
+-    temp_target = detection_queue.front();
+-  }
+-
+-  auto dt = tools::delta_time(t, last_timestamp_);
+-  last_timestamp_ = t;
+-
+-  // 时间间隔过长，说明可能发生了相机离线
+-  if (state_ != "lost" && dt > 0.1) {
+-    tools::logger()->warn("[Tracker] Large dt: {:.3f}s", dt);
+-    state_ = "lost";
+-  }
+-
+-  // 优先选择靠近图像中心的装甲板
+-  armors.sort([](const Armor & a, const Armor & b) {
+-    cv::Point2f img_center(1440 / 2, 1080 / 2);  // TODO
+-    auto distance_1 = cv::norm(a.center - img_center);
+-    auto distance_2 = cv::norm(b.center - img_center);
+-    return distance_1 < distance_2;
+-  });
+-
+-  // 按优先级排序，优先级最高在首位(优先级越高数字越小，1的优先级最高)
+-  armors.sort([](const Armor & a, const Armor & b) { return a.priority < b.priority; });
+-
+-  bool found;
+-  if (state_ == "lost") {
+-    found = set_target(armors, t);
+-  }
+-
+-  // 此时主相机画面中出现了优先级更高的装甲板，切换目标
+-  else if (state_ == "tracking" && !armors.empty() && armors.front().priority < target_.priority) {
+-    found = set_target(armors, t);
+-    tools::logger()->debug("auto_aim switch target to {}", ARMOR_NAMES[armors.front().name]);
+-  }
+-
+-  // 此时全向感知相机画面中出现了优先级更高的装甲板，切换目标
+-  else if (
+-    state_ == "tracking" && !temp_target.armors.empty() &&
+-    temp_target.armors.front().priority < target_.priority && target_.convergened()) {
+-    state_ = "switching";
+-    switch_target = omniperception::DetectionResult{
+-      temp_target.armors, t, temp_target.delta_yaw, temp_target.delta_pitch};
+-    omni_target_priority_ = temp_target.armors.front().priority;
+-    found = false;
+-    tools::logger()->debug("omniperception find higher priority target");
+-  }
+-
+-  else if (state_ == "switching") {
+-    found = !armors.empty() && armors.front().priority == omni_target_priority_;
+-  }
+-
+-  else if (state_ == "detecting" && pre_state_ == "switching") {
+-    found = set_target(armors, t);
+-  }
+-
+-  else {
+-    found = update_target(armors, t);
+-  }
+-
+-  pre_state_ = state_;
+-  // 更新状态机
+-  state_machine(found);
+-
+-  // 发散检测
+-  if (state_ != "lost" && target_.diverged()) {
+-    tools::logger()->debug("[Tracker] Target diverged!");
+-    state_ = "lost";
+-    return {switch_target, {}};  // 返回switch_target和空的targets
+-  }
+-
+-  if (state_ == "lost") return {switch_target, {}};  // 返回switch_target和空的targets
+-
+-  std::list<Target> targets = {target_};
+-  return {switch_target, targets};
+@@ -237,0 +165,8 @@
++  if (single_plate_mode_) {
++    // A standalone board has no latent robot rotation center. Keep the prior
++    // screen-test default unless the scene explicitly selects zero radius.
++    Eigen::VectorXd P0_dig{{1, 64, 1, 64, 1, 64, 0.4, 100, 0, 0, 0}};
++    target_ = Target(armor, t, single_plate_radius_, 1, P0_dig);
++    return true;
++  }
++
+@@ -295 +230 @@
+-}  // namespace auto_aim
+\ No newline at end of file
++}  // namespace auto_aim
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.hpp
+@@ -12,2 +11,0 @@
+-#include "tasks/omniperception/perceptron.hpp"
+-#include "tools/thread_safe_queue.hpp"
+@@ -28,3 +25,0 @@
+-  std::tuple<omniperception::DetectionResult, std::list<Target>> track(
+-    const std::vector<omniperception::DetectionResult> & detection_queue, std::list<Armor> & armors,
+-    std::chrono::steady_clock::time_point t, bool use_enemy_color = true);
+@@ -35,0 +31,4 @@
++  double max_frame_dt_;
++  cv::Point2f image_center_;
++  bool single_plate_mode_;
++  double single_plate_radius_;
+@@ -55 +54 @@
+-#endif  // AUTO_AIM__TRACKER_HPP
+\ No newline at end of file
++#endif  // AUTO_AIM__TRACKER_HPP
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.cpp
+@@ -16,0 +17,2 @@
++  small_target_roi_search_ = yaml["small_target_roi_search"] && yaml["small_target_roi_search"].as<bool>();
++  rendered_color_refinement_ = yaml["rendered_lightbar_color"] && yaml["rendered_lightbar_color"].as<bool>();
+@@ -55,0 +58,25 @@
++Color rendered_lightbar_color(const cv::Mat & image, const std::vector<cv::Point2f> & points)
++{
++  if(image.empty() || points.size()!=4) return extinguish;
++  std::vector<Color> colors;
++  for(const auto endpoints : {std::pair<int,int>{0,3},{1,2}}) {
++    auto start=points[endpoints.first],end=points[endpoints.second];
++    double length=cv::norm(end-start);if(length<4) return extinguish;
++    int n=std::clamp(int(length),8,200),radius=std::clamp(int(length*.07),1,3);
++    int red_count=0,blue_count=0,total=0;
++    for(int i=0;i<=n;i++) {
++      auto p=start+(end-start)*(float(i)/n);
++      for(int dy=-radius;dy<=radius;dy++)for(int dx=-radius;dx<=radius;dx++) {
++        int x=cvRound(p.x)+dx,y=cvRound(p.y)+dy;
++        if(x<0 || y<0 || x>=image.cols || y>=image.rows) continue;
++        auto v=image.at<cv::Vec3b>(y,x);total++;
++        red_count += v[2]>=100 && int(v[2])-int(v[0])>=40;
++        blue_count += v[0]>=100 && int(v[0])-int(v[2])>=40;
++      }
++    }
++    if(total==0 || std::max(red_count,blue_count)<5 || double(std::max(red_count,blue_count))/total<.2) return extinguish;
++    colors.push_back(red_count>blue_count ? red:blue);
++  }
++  return colors[0]==colors[1] ? colors[0]:extinguish;
++}
++
+@@ -56,0 +84,34 @@
++{
++  auto remember=[&](const std::list<Armor> & found) {
++    if(found.empty() || !small_target_roi_search_) return;
++    auto best=std::max_element(found.begin(),found.end(),[](const auto &a,const auto &b){return a.confidence<b.confidence;});
++    auto box=cv::boundingRect(best->points);
++    int maximum=std::min({640,raw_img.cols,raw_img.rows});
++    int side=std::clamp(((std::max(box.width,box.height)*6+31)/32)*32,std::min(256,maximum),maximum);
++    last_search_roi_={std::clamp(cvRound(best->center.x)-side/2,0,raw_img.cols-side),std::clamp(cvRound(best->center.y)-side/2,0,raw_img.rows-side),side,side};
++  };
++  auto full=detect_once(raw_img,frame_count);remember(full);
++  if(!full.empty() || !small_target_roi_search_ || use_roi_ || raw_img.empty()) return full;
++  const int size=std::min({480,raw_img.cols,raw_img.rows});
++  if(size<64) return full;
++  std::vector<cv::Rect> regions;
++  auto add=[&](cv::Rect r){if(r.width>=64 && r.height>=64 && r.x>=0 && r.y>=0 && r.br().x<=raw_img.cols && r.br().y<=raw_img.rows && std::find(regions.begin(),regions.end(),r)==regions.end())regions.push_back(r);};
++  add(last_search_roi_);
++  int fine=std::min({320,raw_img.cols,raw_img.rows});
++  add({(raw_img.cols-fine)/2,(raw_img.rows-fine)/2,fine,fine});
++  add({(raw_img.cols-size)/2,(raw_img.rows-size)/2,size,size});
++  for(int y:{0,(raw_img.rows-size)/2,raw_img.rows-size})
++    for(int x:{0,(raw_img.cols-size)/2,raw_img.cols-size})add({x,y,size,size});
++  auto previous_roi=roi_;auto previous_offset=offset_;
++  for(auto region:regions) {
++    roi_=region;offset_=cv::Point2f(region.x,region.y);use_roi_=true;
++    std::list<Armor> found;
++    try {found=detect_once(raw_img,frame_count);}
++    catch(...) {use_roi_=false;roi_=previous_roi;offset_=previous_offset;throw;}
++    use_roi_=false;roi_=previous_roi;offset_=previous_offset;
++    if(!found.empty()) {remember(found);return found;}
++  }
++  return {};
++}
++
++std::list<Armor> YOLO11::detect_once(const cv::Mat & raw_img, int frame_count)
+@@ -158,0 +220,5 @@
++    if (rendered_color_refinement_) {
++      auto measured=rendered_lightbar_color(bgr_img,it->points);
++      if(measured!=red && measured!=blue) {it=armors.erase(it);continue;}
++      it->color_refined=it->color!=measured;it->color=measured;
++    }
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.hpp
+@@ -15,0 +16,3 @@
++// RGB check for two rendered lightbars; neutral/dim pixels remain extinguished.
++Color rendered_lightbar_color(const cv::Mat & image, const std::vector<cv::Point2f> & points);
++
+@@ -29,0 +33,3 @@
++  bool small_target_roi_search_=false, rendered_color_refinement_=false;
++  cv::Rect last_search_roi_;
++  std::list<Armor> detect_once(const cv::Mat & image, int frame_count);

@@ -1,0 +1,12 @@
+Starting >>> auto_aim_interfaces
+Finished <<< auto_aim_interfaces [0.28s]
+Starting >>> sentry_daheng_camera
+Finished <<< sentry_daheng_camera [0.67s]
+Starting >>> armor_detector_opencv
+Finished <<< armor_detector_opencv [0.10s]
+Starting >>> sentry_tongji_autoaim
+Finished <<< sentry_tongji_autoaim [4.58s]
+Starting >>> sentry_real_vision
+Finished <<< sentry_real_vision [0.72s]
+
+Summary: 5 packages finished [6.49s]

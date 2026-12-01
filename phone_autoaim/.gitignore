@@ -1,0 +1,9 @@
+/.deps/
+/runtime/
+/runs/
+/calibration/
+/imgs/
+/calibrationdata.tar.gz
+__pycache__/
+*.pyc
+.pytest_cache/

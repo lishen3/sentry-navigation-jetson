@@ -4,9 +4,13 @@
 
 **[下载完整安装包](https://github.com/lishen3/sentry-navigation-jetson/releases/tag/v0.6.0-jetson.1)** · [详细部署说明](docs/README_JETSON.md) · [许可与来源](LICENSE.md)
 
-> 本仓库用于分发和部署。`Code → Download ZIP` 和自动生成的 `Source code` 只包含文档与验证记录；完整工作区请下载 Release 中的 **`sentry-navigation-0.6.0-jetson-orin-nx16g.tar.gz`**。
+> 导航完整工作区仍从 Release 下载 **`sentry-navigation-0.6.0-jetson-orin-nx16g.tar.gz`**；`Code → Download ZIP` 包含部署文档和新增的 `phone_autoaim/` 手机视觉源码，不包含完整导航工作区。
 >
 > 本包基于导航正式版 0.6.0，**尚未在 Jetson 上编译或实跑**。开发机连续 5 圈验收不能替代 Jetson 验收，因此本次 Jetson 发行标记为预发布。
+
+## 手机自瞄视觉（独立源码）
+
+新增 [phone_autoaim/](phone_autoaim/README.md)，面向同一台 **Orin NX 16GB / Ubuntu 22.04 / ROS 2 Humble**，含持续显示 pitch/yaw、可选原图录包、ARM64 相机 SDK 配置和完整下载部署步骤。它不依赖导航 Release 或 Gazebo；保留 SQPNP 和手机零半径点模型，采用 OpenCV DNN CPU，尚待 Jetson 本机编译与相机验收。
 
 ## 1. 核对 Jetson 环境
 
@@ -116,7 +120,7 @@ bash jetson/run_sim.sh check
 | `DISPLAY` 为空或 OpenGL 检查失败 | 在 Jetson 本地桌面终端运行，检查显示会话及 NVIDIA/Tegra 硬件渲染；不需要桌面 PRIME 或 `nvidia-smi`。 |
 | 编译进程被系统杀掉 | 关闭仿真和其他高内存程序，使用 `SENTRY_BUILD_JOBS=1 bash jetson/build.sh` 重试。 |
 | 提示磁盘不足 | 为完整录包准备足够空间，再运行；保留失败日志便于排查。 |
-| 下载 ZIP 后没有 `src/` | 下载的是分发仓库文档；请下载 Release 内具名的完整 `.tar.gz` 包。 |
+| 下载 ZIP 后没有 `src/` | 导航源码在 Release 内具名的完整 `.tar.gz` 包；手机视觉源码位于 `phone_autoaim/src/`。 |
 
 ## 版本和许可
 

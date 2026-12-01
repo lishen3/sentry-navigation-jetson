@@ -1,0 +1,278 @@
+--- a/docs/DAHENG_CAMERA.md
++++ b/docs/DAHENG_CAMERA.md
+@@ -1,4 +1,6 @@
+ # 大恒 MER2-630-60U3C 取图与圆点标定
++
++> 来源仓库的历史说明，部分命令与依赖只适用于原电脑。Jetson 部署请以 [本目录新版说明](../README.md)为准；本页中的电脑性能/采集结果不是 Jetson 实测。
+ 
+ 用户已核对机身为 **MER2-630-60U3C 彩色版**。驱动读取实际型号、序列号和像素格式；默认严格匹配该型号并输出 RGB8。底层兼容黑白相机，但必须显式改型号和像素模式，不能从黑白数据恢复装甲板红蓝颜色。
+ 
+--- a/docs/PHONE_ARMOR.md
++++ b/docs/PHONE_ARMOR.md
+@@ -1,4 +1,6 @@
+ # 手机图片装甲板测试版：110×60mm
++
++> 来源仓库的历史说明，部分命令与依赖只适用于原电脑。Jetson 部署请以 [本目录新版说明](../README.md)为准；本页中的电脑性能/采集结果不是 Jetson 实测。
+ 
+ 专用入口 `start_phone_armor.sh`，尺寸来源为 `src/sentry_real_vision/config/phone_detector.yaml`。按用户最终测量采用两根灯条中心距110mm、单根灯条上下端点长度60mm；标准入口继续为135×55mm。相机原始分辨率、内参不随装甲尺寸修改。
+ 
+--- a/docs/PHONE_DIAGNOSTICS_20261129.md
++++ b/docs/PHONE_DIAGNOSTICS_20261129.md
+@@ -1,4 +1,6 @@
+ # 2026-11-29 手机测试诊断
++
++> 来源仓库的历史说明，部分命令与依赖只适用于原电脑。Jetson 部署请以 [本目录新版说明](../README.md)为准；本页中的电脑性能/采集结果不是 Jetson 实测。
+ 
+ ## 问题与证据
+ 
+--- a/docs/PHONE_HSV_20261130.md
++++ b/docs/PHONE_HSV_20261130.md
+@@ -1,4 +1,6 @@
+ # 手机传统检测器HSV试验适配（2026-11-30）
++
++> 来源仓库的历史说明，部分命令与依赖只适用于原电脑。Jetson 部署请以 [本目录新版说明](../README.md)为准；本页中的电脑性能/采集结果不是 Jetson 实测。
+ 
+ ## 问题与证据
+ 
+--- a/docs/TONGJI_AUTOAIM.md
++++ b/docs/TONGJI_AUTOAIM.md
+@@ -1,4 +1,6 @@
+ # 同济自瞄软件链路 v0.6.0
++
++> 来源仓库的历史说明，部分命令与依赖只适用于原电脑。Jetson 部署请以 [本目录新版说明](../README.md)为准；本页中的电脑性能/采集结果不是 Jetson 实测。
+ 
+ 采用 [同济SuperPower官方sp_vision_25](https://github.com/TongjiSuperPower/sp_vision_25/tree/bd9f5e798fa3c6dd3b483ae6627796afb41c608d)，固定提交 `bd9f5e798fa3c6dd3b483ae6627796afb41c608d`，MIT。引入当前需要的算法、模型与纯Command结构，不复制上游相机、串口、CAN、导航或比赛决策。上游不原生依赖ROS，本项目新增ROS适配包 `sentry_tongji_autoaim`。
+ 
+--- a/scripts/run_daheng_vision.py
++++ b/scripts/run_daheng_vision.py
+@@ -89,7 +89,7 @@
+     parser.add_argument('--color',choices=['both','blue','red'],default='both')
+     parser.add_argument('--profile',choices=['standard','phone'],default='standard')
+     parser.add_argument('--engine',choices=['tongji','polarbear'],default='tongji')
+-    parser.add_argument('--detector',choices=['yolo11','traditional'],default='yolo11')
++    parser.add_argument('--detector',choices=['traditional'],default='traditional')
+     parser.add_argument('--lightbar-preprocessing',choices=['gray','hsv'],default='gray',
+                         help='phone Tongji traditional detector only; hsv is an explicit comparison mode')
+     parser.add_argument('--bullet-speed',type=float,default=20.,help='configured nominal m/s, not measured muzzle speed')
+--- a/src/sentry_tongji_autoaim/CMakeLists.txt
++++ b/src/sentry_tongji_autoaim/CMakeLists.txt
+@@ -16,16 +16,10 @@
+ find_package(spdlog REQUIRED)
+ find_package(yaml-cpp REQUIRED)
+ find_package(nlohmann_json REQUIRED)
+-if(NOT OpenVINO_DIR AND DEFINED ENV{OpenVINO_DIR})
+- set(OpenVINO_DIR "$ENV{OpenVINO_DIR}")
++option(SENTRY_WITH_OPENVINO "Enable optional OpenVINO YOLO/inference backend" OFF)
++if(SENTRY_WITH_OPENVINO)
++ find_package(OpenVINO 2024.6 REQUIRED COMPONENTS Runtime)
+ endif()
+-if(NOT OpenVINO_DIR)
+- file(GLOB LOCAL_OV "${CMAKE_CURRENT_SOURCE_DIR}/../../.deps/openvino_native/runtime/*/runtime/cmake")
+- if(LOCAL_OV)
+-  list(GET LOCAL_OV 0 OpenVINO_DIR)
+- endif()
+-endif()
+-find_package(OpenVINO 2024.6 REQUIRED COMPONENTS Runtime)
+ set(VENDOR ${CMAKE_CURRENT_SOURCE_DIR}/vendor/tongji)
+ add_library(tongji_core SHARED
+  ${VENDOR}/tasks/auto_aim/armor.cpp ${VENDOR}/tasks/auto_aim/classifier.cpp
+@@ -35,7 +29,11 @@
+  ${VENDOR}/tools/extended_kalman_filter.cpp ${VENDOR}/tools/math_tools.cpp
+  ${VENDOR}/tools/trajectory.cpp ${VENDOR}/tools/logger.cpp ${VENDOR}/tools/img_tools.cpp)
+ target_include_directories(tongji_core PUBLIC ${VENDOR} ${OpenCV_INCLUDE_DIRS})
+-target_link_libraries(tongji_core PUBLIC ${OpenCV_LIBS} Eigen3::Eigen fmt::fmt spdlog::spdlog yaml-cpp openvino::runtime)
++target_link_libraries(tongji_core PUBLIC ${OpenCV_LIBS} Eigen3::Eigen fmt::fmt spdlog::spdlog yaml-cpp)
++target_compile_definitions(tongji_core PUBLIC SENTRY_WITH_OPENVINO=$<BOOL:${SENTRY_WITH_OPENVINO}>)
++if(SENTRY_WITH_OPENVINO)
++ target_link_libraries(tongji_core PUBLIC openvino::runtime)
++endif()
+ add_executable(tongji_autoaim_node src/node.cpp)
+ ament_target_dependencies(tongji_autoaim_node rclcpp sensor_msgs std_msgs auto_aim_interfaces cv_bridge tf2_ros tf2)
+ target_link_libraries(tongji_autoaim_node tongji_core nlohmann_json::nlohmann_json)
+--- a/src/sentry_tongji_autoaim/src/node.cpp
++++ b/src/sentry_tongji_autoaim/src/node.cpp
+@@ -37,7 +37,7 @@
+     mode_ = declare_parameter<std::string>("orientation_mode", "fixed_camera");
+     profile_ = declare_parameter<std::string>("profile", "standard");
+     color_ = declare_parameter<std::string>("color", "both");
+-    detector_type_ = declare_parameter<std::string>("detector", "yolo11");
++    detector_type_ = declare_parameter<std::string>("detector", "traditional");
+     expected_type_ = declare_parameter<std::string>("expected_armor_type", "small");
+     bullet_speed_ = declare_parameter<double>("bullet_speed", 20.0);
+     simulation_ = get_parameter("use_sim_time").as_bool();
+--- a/src/sentry_tongji_autoaim/test/test_core.cpp
++++ b/src/sentry_tongji_autoaim/test/test_core.cpp
+@@ -212,3 +212,21 @@
+  image.setTo(cv::Scalar(200,200,200));
+  EXPECT_EQ(auto_aim::rendered_lightbar_color(image,points),auto_aim::extinguish);
+ }
++
++#if !SENTRY_WITH_OPENVINO
++TEST(JetsonCpu, ClassifierRunsOnnxAndUnsupportedBackendFailsClearly) {
++ auto path=std::filesystem::temp_directory_path()/"sentry_jetson_classifier_test.yaml";
++ YAML::Node cfg;
++ cfg["classify_model"]=(std::filesystem::path(__FILE__).parent_path().parent_path()/"vendor/tongji/assets/tiny_resnet.onnx").string();
++ {std::ofstream file(path);file<<cfg;}
++ auto_aim::Classifier classifier(path.string());
++ std::vector<cv::Point2f> points={{0,0},{32,0},{32,32},{0,32}};
++ auto_aim::Armor armor(13,.99f,cv::boundingRect(points),points);
++ armor.pattern=cv::Mat(32,32,CV_8UC3,cv::Scalar(127,127,127));
++ EXPECT_NO_THROW(classifier.classify(armor));
++ EXPECT_TRUE(std::isfinite(armor.confidence));
++ EXPECT_GT(armor.confidence,0.);EXPECT_LE(armor.confidence,1.);
++ EXPECT_THROW(classifier.ovclassify(armor),std::runtime_error);
++ std::filesystem::remove(path);
++}
++#endif
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.cpp
+@@ -1,6 +1,7 @@
+ #include "classifier.hpp"
+ 
+ #include <yaml-cpp/yaml.h>
++#include <stdexcept>
+ 
+ namespace auto_aim
+ {
+@@ -9,9 +10,13 @@
+   auto yaml = YAML::LoadFile(config_path);
+   auto model = yaml["classify_model"].as<std::string>();
+   net_ = cv::dnn::readNetFromONNX(model);
++  net_.setPreferableBackend(cv::dnn::DNN_BACKEND_OPENCV);
++  net_.setPreferableTarget(cv::dnn::DNN_TARGET_CPU);
++#if SENTRY_WITH_OPENVINO
+   auto ovmodel = core_.read_model(model);
+   compiled_model_ = core_.compile_model(
+     ovmodel, yaml["device"].as<std::string>(), ov::hint::performance_mode(ov::hint::PerformanceMode::LATENCY));
++#endif
+ }
+ 
+ void Classifier::classify(Armor & armor)
+@@ -60,6 +65,7 @@
+ 
+ void Classifier::ovclassify(Armor & armor)
+ {
++#if SENTRY_WITH_OPENVINO
+   if (armor.pattern.empty()) {
+     armor.name = ArmorName::not_armor;
+     return;
+@@ -109,6 +115,9 @@
+ 
+   armor.confidence = confidence;
+   armor.name = static_cast<ArmorName>(label_id);
++#else
++  throw std::runtime_error("OpenVINO is disabled; use classify() with OpenCV DNN CPU");
++#endif
+ }
+ 
+ }  // namespace auto_aim--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.hpp
+@@ -2,7 +2,9 @@
+ #define AUTO_AIM__CLASSIFIER_HPP
+ 
+ #include <opencv2/opencv.hpp>
++#if SENTRY_WITH_OPENVINO
+ #include <openvino/openvino.hpp>
++#endif
+ #include <string>
+ 
+ #include "armor.hpp"
+@@ -20,8 +22,10 @@
+ 
+ private:
+   cv::dnn::Net net_;
++ #if SENTRY_WITH_OPENVINO
+   ov::Core core_;
+   ov::CompiledModel compiled_model_;
++ #endif
+ };
+ 
+ }  // namespace auto_aim
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.cpp
+@@ -1,4 +1,6 @@
+ #include "detector.hpp"
++
++#include <numeric>
+ 
+ #include <fmt/chrono.h>
+ #include <yaml-cpp/yaml.h>
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.cpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.cpp
+@@ -4,6 +4,7 @@
+ #include <yaml-cpp/yaml.h>
+ 
+ #include <filesystem>
++#include <stdexcept>
+ 
+ #include "tools/img_tools.hpp"
+ #include "tools/logger.hpp"
+@@ -13,6 +14,7 @@
+ YOLO11::YOLO11(const std::string & config_path, bool debug)
+ : debug_(debug), detector_(config_path, false)
+ {
++#if SENTRY_WITH_OPENVINO
+   auto yaml = YAML::LoadFile(config_path);
+   small_target_roi_search_ = yaml["small_target_roi_search"] && yaml["small_target_roi_search"].as<bool>();
+   rendered_color_refinement_ = yaml["rendered_lightbar_color"] && yaml["rendered_lightbar_color"].as<bool>();
+@@ -53,6 +55,9 @@
+   model = ppp.build();
+   compiled_model_ = core_.compile_model(
+     model, device_, ov::hint::performance_mode(ov::hint::PerformanceMode::LATENCY));
++#else
++  throw std::runtime_error("This CPU build requires detector=traditional; YOLO11 needs OpenVINO");
++#endif
+ }
+ 
+ Color rendered_lightbar_color(const cv::Mat & image, const std::vector<cv::Point2f> & points)
+@@ -116,6 +121,7 @@
+ 
+ std::list<Armor> YOLO11::detect_once(const cv::Mat & raw_img, int frame_count)
+ {
++#if SENTRY_WITH_OPENVINO
+   if (raw_img.empty()) {
+     tools::logger()->warn("Empty img!, camera drop!");
+     return std::list<Armor>();
+@@ -158,6 +164,9 @@
+   cv::Mat output(output_shape[1], output_shape[2], CV_32F, output_tensor.data());
+ 
+   return parse(scale, output, raw_img, frame_count);
++#else
++  throw std::runtime_error("This CPU build requires detector=traditional; YOLO11 needs OpenVINO");
++#endif
+ }
+ 
+ std::list<Armor> YOLO11::parse(
+--- a/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.hpp
++++ b/src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.hpp
+@@ -3,7 +3,9 @@
+ 
+ #include <list>
+ #include <opencv2/opencv.hpp>
++#if SENTRY_WITH_OPENVINO
+ #include <openvino/openvino.hpp>
++#endif
+ #include <string>
+ #include <vector>
+ 
+@@ -39,8 +41,10 @@
+   const float score_threshold_ = 0.7;
+   double min_confidence_, binary_threshold_;
+ 
++ #if SENTRY_WITH_OPENVINO
+   ov::Core core_;
+   ov::CompiledModel compiled_model_;
++ #endif
+ 
+   cv::Rect roi_;
+   cv::Point2f offset_;
+--- a/start_daheng_vision.sh
++++ b/start_daheng_vision.sh
+@@ -4,7 +4,4 @@
+ cd "$root"
+ unset AMENT_PREFIX_PATH CMAKE_PREFIX_PATH COLCON_PREFIX_PATH LD_LIBRARY_PATH PYTHONPATH
+ source "$root/scripts/daheng_env.sh"
+-if [[ -f "$root/.deps/openvino_native/env.sh" ]]; then
+-    source "$root/.deps/openvino_native/env.sh"
+-fi
+ exec /usr/bin/python3 "$root/scripts/run_daheng_vision.py" "$@"

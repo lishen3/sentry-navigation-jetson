@@ -1,0 +1,26 @@
+# Calibration acquisition defaults, not calibrated intrinsics.
+/**:
+  ros__parameters:
+    use_sim_time: false
+    camera_name: front_industrial_camera
+    frame_id: front_industrial_camera_optical_frame
+    serial_number: ""
+    expected_model: MER2-630-60U3C
+    # auto reads camera color capability; MER2-...U3M is mono, ...U3C is color.
+    pixel_mode: color
+    exposure_us: 5000.0
+    gain_db: 0.0
+    frame_rate: 10.0
+    # 8 x 1 MiB USB transfers fit the common Linux 16 MiB usbfs limit.
+    usb_transfer_size: 1048576
+    usb_transfer_count: 8
+    # 0 keeps native acquisition dimensions. No resizing of published images.
+    width: 0
+    height: 0
+    trigger_mode: continuous
+    trigger_source: Line0
+    trigger_activation: RisingEdge
+    timeout_ms: 100
+    camera_info_path: ""
+    calibration_save_path: ""
+    lens_id: ""

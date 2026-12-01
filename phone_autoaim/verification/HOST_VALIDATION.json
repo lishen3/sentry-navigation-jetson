@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01",
+  "host_architecture": "x86_64",
+  "host_os": "Ubuntu 22.04 / ROS 2 Humble",
+  "target": "Jetson Orin NX 16GB / aarch64 / Ubuntu 22.04 / ROS 2 Humble",
+  "build": {
+    "packages": [
+      "auto_aim_interfaces",
+      "armor_detector_opencv",
+      "sentry_daheng_camera",
+      "sentry_real_vision",
+      "sentry_tongji_autoaim"
+    ],
+    "all_five_succeeded": true,
+    "sentry_with_openvino": false,
+    "cmake_disable_find_package_openvino": true,
+    "host_native_compile": true,
+    "command": "colcon --log-base runtime/jetson/log build --base-paths src --build-base runtime/jetson/build --install-base runtime/jetson/install --packages-select auto_aim_interfaces armor_detector_opencv sentry_daheng_camera sentry_real_vision sentry_tongji_autoaim --symlink-install --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release -DSENTRY_WITH_OPENVINO=OFF -DBUILD_TESTING=ON -DCMAKE_DISABLE_FIND_PACKAGE_OpenVINO=TRUE"
+  },
+  "tests": {
+    "cpp_passed": 13,
+    "cpp_failed": 0,
+    "ctest_targets_passed": 1,
+    "python_passed": 26,
+    "python_failed": 0,
+    "cpp_onnx_cpu_inference_verified": true,
+    "python_sdk_tests_use_synthetic_elf_and_bindings": true,
+    "arm64_build_guard_rejects_host": true,
+    "shell_syntax_passed": true,
+    "python_compileall_passed": true,
+    "runtime_help_passed": true,
+    "ldd_openvino_dependencies": [],
+    "ldd_missing_dependencies": []
+  },
+  "target_compiled": false,
+  "target_run": false,
+  "target_sdk_import_verified": false,
+  "target_camera_verified": false,
+  "target_fps_measured": false,
+  "hardware_command_sent": false,
+  "limitations": [
+    "Host checks are x86_64, not an ARM64 native build or cross build.",
+    "Official ARM64 Galaxy SDK and real device calibration are not distributed.",
+    "Jetson SDK import, native build, USB permissions and real stream/FPS require target acceptance.",
+    "An initial sandbox colcon process stalled after CMake; completed validation used the normal host process environment."
+  ]
+}

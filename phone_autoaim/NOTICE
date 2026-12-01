@@ -1,0 +1,7 @@
+Sentry Autonomy — 哨兵全自动
+Copyright 2026 piaosen
+
+This is an incremental integration project, not the upstream PolarBear project.
+Upstream source notices and licenses are retained; see THIRD_PARTY.md and
+third_party/licenses/. No navigation or match-decision implementation is included
+in the initial version.

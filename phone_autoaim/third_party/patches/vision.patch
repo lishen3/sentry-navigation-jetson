@@ -1,0 +1,254 @@
+--- a/armor_detector_opencv/CMakeLists.txt
++++ b/armor_detector_opencv/CMakeLists.txt
+@@ -57,0 +58,3 @@
++
++  ament_add_gtest(test_real_pnp test/test_real_pnp.cpp)
++  target_link_libraries(test_real_pnp ${PROJECT_NAME})
+--- a/armor_detector_opencv/include/armor_detector_opencv/detector.hpp
++++ b/armor_detector_opencv/include/armor_detector_opencv/detector.hpp
+@@ -60 +60,5 @@
+-  int detect_color;  // 0 for red, 1 for blue
++  // Optional RGB dominance mask. Zero preserves upstream grayscale behavior.
++  int color_difference_threshold = 0;
++  // Four-corner raster rectangles are valid when using minAreaRect.
++  int min_light_contour_points = 5;
++  int detect_color;  // 0 red, 1 blue, 2 both (same-color light pairs only)
+--- a/armor_detector_opencv/include/armor_detector_opencv/detector_node.hpp
++++ b/armor_detector_opencv/include/armor_detector_opencv/detector_node.hpp
+@@ -59,0 +60,3 @@
++  std::string expected_armor_type_;
++  double small_width_mm_;
++  double small_height_mm_;
+--- a/armor_detector_opencv/include/armor_detector_opencv/pnp_solver.hpp
++++ b/armor_detector_opencv/include/armor_detector_opencv/pnp_solver.hpp
+@@ -23,0 +24,4 @@
++  PnPSolver(
++    const std::array<double, 9> & camera_matrix,
++    const std::vector<double> & distortion_coefficients,
++    double small_width_mm, double small_height_mm);
+--- a/armor_detector_opencv/package.xml
++++ b/armor_detector_opencv/package.xml
+@@ -27 +26,0 @@
+-  <depend>vision_opencv</depend>
+--- a/armor_detector_opencv/src/detector.cpp
++++ b/armor_detector_opencv/src/detector.cpp
+@@ -49,0 +50,17 @@
++  if (color_difference_threshold > 0) {
++    std::vector<cv::Mat> channels;
++    cv::split(rgb_img, channels);
++    const int wanted = detect_color == BLUE ? 2 : 0;
++    cv::Mat other, difference, color_mask;
++    cv::max(channels[1], channels[2 - wanted], other);
++    cv::subtract(channels[wanted], other, difference);
++    if (detect_color == 2) {
++      cv::Mat blue_other, blue_difference;
++      cv::max(channels[0], channels[1], blue_other);
++      cv::subtract(channels[2], blue_other, blue_difference);
++      cv::max(difference, blue_difference, difference);
++    }
++    cv::threshold(difference, color_mask, color_difference_threshold, 255, cv::THRESH_BINARY);
++    cv::bitwise_and(binary_img, color_mask, binary_img);
++  }
++
+@@ -64 +81 @@
+-    if (contour.size() < 5) continue;
++    if (contour.size() < static_cast<size_t>(min_light_contour_points)) continue;
+@@ -125 +142,2 @@
+-      if (light_1->color != detect_color || light_2->color != detect_color) continue;
++      if (light_1->color != light_2->color) continue;
++      if (detect_color != 2 && light_1->color != detect_color) continue;
+@@ -240,2 +258,3 @@
+-      img, armor.classfication_result, armor.left_light.top, cv::FONT_HERSHEY_SIMPLEX, 0.8,
+-      cv::Scalar(0, 255, 255), 2);
++      img, armor.classfication_result, armor.left_light.top, cv::FONT_HERSHEY_SIMPLEX,
++      std::max(0.8, img.cols / 1500.0), cv::Scalar(0, 255, 255),
++      std::max(2, img.cols / 750));
+--- a/armor_detector_opencv/src/detector_node.cpp
++++ b/armor_detector_opencv/src/detector_node.cpp
+@@ -8,0 +9 @@
++#include <cmath>
+@@ -11,0 +13 @@
++#include <stdexcept>
+@@ -80,0 +83,13 @@
++  expected_armor_type_ = this->declare_parameter("expected_armor_type", "auto");
++  small_width_mm_ = this->declare_parameter("pnp.small_width_mm", 135.0);
++  small_height_mm_ = this->declare_parameter("pnp.small_height_mm", 55.0);
++  if (!std::isfinite(small_width_mm_) || !std::isfinite(small_height_mm_) ||
++    small_width_mm_ <= 0 || small_height_mm_ <= 0)
++  {
++    throw std::invalid_argument("PnP model dimensions must be positive millimeters");
++  }
++  if (expected_armor_type_ != "auto" && expected_armor_type_ != "small" &&
++    expected_armor_type_ != "large")
++  {
++    throw std::invalid_argument("expected_armor_type must be auto, small or large");
++  }
+@@ -83,0 +99,19 @@
++      if (camera_info->width == 0 || camera_info->height == 0 ||
++        camera_info->k[0] <= 0 || camera_info->k[4] <= 0 ||
++        !std::all_of(camera_info->k.begin(), camera_info->k.end(),
++          [](double v) {return std::isfinite(v);}) ||
++        camera_info->distortion_model != "plumb_bob" || camera_info->d.size() != 5 ||
++        !std::all_of(camera_info->d.begin(), camera_info->d.end(),
++          [](double v) {return std::isfinite(v);}))
++      {
++        pnp_solver_.reset();
++        cam_info_.reset();
++        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000,
++          "PnP waiting for calibrated CameraInfo (plumb_bob, five distortion coefficients)");
++        return;
++      }
++      if (cam_info_ && cam_info_->k == camera_info->k && cam_info_->d == camera_info->d &&
++        cam_info_->width == camera_info->width && cam_info_->height == camera_info->height)
++      {
++        return;
++      }
+@@ -86,2 +120,2 @@
+-      pnp_solver_ = std::make_unique<PnPSolver>(camera_info->k, camera_info->d);
+-      cam_info_sub_.reset();
++      pnp_solver_ = std::make_unique<PnPSolver>(
++        camera_info->k, camera_info->d, small_width_mm_, small_height_mm_);
+@@ -99 +133,3 @@
+-  if (pnp_solver_ != nullptr) {
++  if (pnp_solver_ != nullptr && cam_info_->width == img_msg->width &&
++    cam_info_->height == img_msg->height)
++  {
+@@ -107,0 +144,2 @@
++      if (expected_armor_type_ != "auto" &&
++        expected_armor_type_ != ARMOR_TYPE_STR[static_cast<int>(armor.type)]) continue;
+@@ -110 +148 @@
+-      if (success) {
++      if (success && cv::checkRange(rvec) && cv::checkRange(tvec) && tvec.at<double>(2) > 0) {
+@@ -138 +176 @@
+-        armor_marker_.scale.y = armor.type == ArmorType::SMALL ? 0.135 : 0.23;
++        armor_marker_.scale.y = armor.type == ArmorType::SMALL ? small_width_mm_ / 1000.0 : 0.23;
+@@ -171 +209 @@
+-  param_desc.description = "0-RED, 1-BLUE";
++  param_desc.description = "0-RED, 1-BLUE, 2-BOTH (same-color pairs)";
+@@ -173 +211 @@
+-  param_desc.integer_range[0].to_value = 1;
++  param_desc.integer_range[0].to_value = 2;
+@@ -189,0 +228,6 @@
++  detector->color_difference_threshold =
++    this->declare_parameter("color_difference_threshold", 0);
++  detector->min_light_contour_points = this->declare_parameter("light.min_contour_points", 5);
++  if (detector->min_light_contour_points < 4) {
++    throw std::invalid_argument("light.min_contour_points must be at least four");
++  }
+@@ -208,0 +253,2 @@
++  // Debug drawing must not modify a shared raw camera buffer.
++  if (debug_) img = img.clone();
+--- a/armor_detector_opencv/src/pnp_solver.cpp
++++ b/armor_detector_opencv/src/pnp_solver.cpp
+@@ -8,0 +9,2 @@
++#include <cmath>
++#include <stdexcept>
+@@ -15,0 +18,7 @@
++: PnPSolver(camera_matrix, dist_coeffs, SMALL_ARMOR_WIDTH, SMALL_ARMOR_HEIGHT)
++{
++}
++
++PnPSolver::PnPSolver(
++  const std::array<double, 9> & camera_matrix, const std::vector<double> & dist_coeffs,
++  double small_width_mm, double small_height_mm)
+@@ -18,0 +28,5 @@
++  if (!std::isfinite(small_width_mm) || !std::isfinite(small_height_mm) ||
++    small_width_mm <= 0 || small_height_mm <= 0)
++  {
++    throw std::invalid_argument("PnP armor dimensions must be finite positive millimeters");
++  }
+@@ -20,2 +34,2 @@
+-  constexpr double small_half_y = SMALL_ARMOR_WIDTH / 2.0 / 1000.0;
+-  constexpr double small_half_z = SMALL_ARMOR_HEIGHT / 2.0 / 1000.0;
++  const double small_half_y = small_width_mm / 2.0 / 1000.0;
++  const double small_half_z = small_height_mm / 2.0 / 1000.0;
+--- /dev/null
++++ b/armor_detector_opencv/test/test_real_pnp.cpp
+@@ -0,0 +1,87 @@
++// Local regression checks. MIT, matching the detector package.
++#include <array>
++#include <vector>
++#include <limits>
++#include <stdexcept>
++#include "armor_detector_opencv/detector.hpp"
++#include "armor_detector_opencv/pnp_solver.hpp"
++#include "gtest/gtest.h"
++#include "opencv2/calib3d.hpp"
++
++using rm_auto_aim::Armor;
++using rm_auto_aim::ArmorType;
++using rm_auto_aim::Detector;
++using rm_auto_aim::Light;
++
++TEST(RealPnP, DistortedSmallArmorReturnsOpticalMeters)
++{
++  const std::array<double, 9> k = {1800, 0, 1544, 0, 1805, 1032, 0, 0, 1};
++  const std::vector<double> d = {-0.08, 0.15, 0.0002, -0.0002, -0.05};
++  const cv::Mat rotation = (cv::Mat_<double>(3, 3) << 0, -1, 0, 0, 0, -1, 1, 0, 0);
++  cv::Mat rvec;
++  cv::Rodrigues(rotation, rvec);
++  const std::vector<cv::Point3f> points = {
++    {0, .0675f, -.0275f}, {0, .0675f, .0275f},
++    {0, -.0675f, .0275f}, {0, -.0675f, -.0275f}};
++  rm_auto_aim::PnPSolver solver(k, d);
++  for (double z : {1.0, 2.0, 3.0}) {
++    const cv::Mat expected = (cv::Mat_<double>(3, 1) << .15, -.08, z);
++    std::vector<cv::Point2f> image;
++    cv::projectPoints(points, rvec, expected, cv::Mat(3, 3, CV_64F, const_cast<double *>(k.data())), d, image);
++    Armor armor;
++    armor.type = ArmorType::SMALL;
++    armor.left_light.bottom = image[0]; armor.left_light.top = image[1];
++    armor.right_light.top = image[2]; armor.right_light.bottom = image[3];
++    cv::Mat solved_r, solved_t;
++    ASSERT_TRUE(solver.solvePnP(armor, solved_r, solved_t));
++    EXPECT_NEAR(cv::norm(solved_t - expected), 0, 0.002);
++  }
++}
++
++TEST(RealColors, BothAllowsEachColorButNeverMixedPairs)
++{
++  Detector detector(160, 2, {0.1, 0.4, 40}, {0.7, 0.8, 3.2, 3.2, 5.5, 35});
++  Light left(cv::RotatedRect({100, 100}, {10, 55}, 0));
++  Light right(cv::RotatedRect({235, 100}, {10, 55}, 0));
++  left.color = rm_auto_aim::RED; right.color = rm_auto_aim::BLUE;
++  EXPECT_TRUE(detector.matchLights({left, right}).empty());
++  right.color = rm_auto_aim::RED;
++  EXPECT_EQ(detector.matchLights({left, right}).size(), 1u);
++  left.color = right.color = rm_auto_aim::BLUE;
++  EXPECT_EQ(detector.matchLights({left, right}).size(), 1u);
++  detector.detect_color = rm_auto_aim::RED;
++  EXPECT_TRUE(detector.matchLights({left, right}).empty());
++}
++
++TEST(PhonePnP, UserScreenGeometry110By60ReturnsOpticalMeters)
++{
++  const std::array<double, 9> k = {1800, 0, 1544, 0, 1805, 1032, 0, 0, 1};
++  const std::vector<double> d = {-0.08, 0.15, 0.0002, -0.0002, -0.05};
++  const cv::Mat rotation = (cv::Mat_<double>(3, 3) << 0, -1, 0, 0, 0, -1, 1, 0, 0);
++  cv::Mat rvec;
++  cv::Rodrigues(rotation, rvec);
++  const std::vector<cv::Point3f> points = {
++    {0, .055f, -.030f}, {0, .055f, .030f},
++    {0, -.055f, .030f}, {0, -.055f, -.030f}};
++  rm_auto_aim::PnPSolver solver(k, d, 110.0, 60.0);
++  for (double z : {0.5, 1.0, 2.0}) {
++    const cv::Mat expected = (cv::Mat_<double>(3, 1) << .08, -.04, z);
++    std::vector<cv::Point2f> image;
++    cv::projectPoints(points, rvec, expected, cv::Mat(3, 3, CV_64F, const_cast<double *>(k.data())), d, image);
++    Armor armor;
++    armor.type = ArmorType::SMALL;
++    armor.left_light.bottom = image[0]; armor.left_light.top = image[1];
++    armor.right_light.top = image[2]; armor.right_light.bottom = image[3];
++    cv::Mat solved_r, solved_t;
++    ASSERT_TRUE(solver.solvePnP(armor, solved_r, solved_t));
++    EXPECT_NEAR(cv::norm(solved_t - expected), 0, 0.002);
++  }
++}
++
++TEST(PhonePnP, RejectsInvalidScreenGeometry)
++{
++  const std::array<double, 9> k = {1000, 0, 640, 0, 1000, 360, 0, 0, 1};
++  const std::vector<double> d(5, 0.0);
++  EXPECT_THROW(rm_auto_aim::PnPSolver(k, d, 0, 60), std::invalid_argument);
++  EXPECT_THROW(rm_auto_aim::PnPSolver(k, d, 110, std::numeric_limits<double>::quiet_NaN()), std::invalid_argument);
++}

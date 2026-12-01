@@ -1,0 +1,31 @@
+test_auto_color_and_mono_do_not_swap (test_daheng_camera.Backend) ... ok
+test_external_trigger_configuration (test_daheng_camera.Backend) ... ok
+test_mode_and_model_mismatch_close_device (test_daheng_camera.Backend) ... ok
+test_native_buffer_is_not_reused_by_mono_message (test_daheng_camera.Backend) ... ok
+test_pixel_format_change_is_rejected (test_daheng_camera.Backend) ... ok
+test_rggb_red_blue_order_independent_fixture (test_daheng_camera.Backend) ... ok
+test_serial_selection_rejects_ambiguous_or_missing (test_daheng_camera.Backend) ... ok
+test_timeout_or_invalid_frame_does_not_fabricate_image (test_daheng_camera.Backend) ... ok
+test_unsupported_trigger_fails_and_does_not_stream (test_daheng_camera.Backend) ... ok
+test_usb_stream_modern_sdk_feature_control (test_daheng_camera.Backend) ... ok
+test_usb_urb_budget_is_configured_before_acquisition (test_daheng_camera.Backend) ... ok
+test_atomic_roundtrip_binds_device_roi_and_lens (test_daheng_camera.Calibration) ... ok
+test_bad_calibration_does_not_replace_previous_file (test_daheng_camera.Calibration) ... ok
+test_bad_pattern_measurements_rejected (test_daheng_camera.Calibration) ... ok
+test_circle_grid_uses_center_spacing_not_diameter (test_daheng_camera.Calibration) ... ok
+test_large_dots_default_fails_adapted_returns_49_original_centers (test_daheng_circle_grid.CircleGrid) ... ok
+test_partial_board_is_not_accepted_as_complete (test_daheng_circle_grid.CircleGrid) ... ok
+test_configure_isolated_binding_and_quoted_paths (test_jetson_setup.Setup) ... ok
+test_platform_gate (test_jetson_setup.Setup) ... ok
+test_reject_wrong_arch_and_invalid_files (test_jetson_setup.Setup) ... ok
+test_unknown_loader_rejected (test_jetson_setup.Setup) ... ok
+test_invalid_pose_or_uncalibrated_info_is_rejected (test_real_vision_geometry.Projection) ... ok
+test_phone_and_standard_profiles_are_separate (test_real_vision_geometry.Projection) ... ok
+test_phone_dimensions_drive_the_same_distorted_projection (test_real_vision_geometry.Projection) ... ok
+test_projects_all_four_corners_with_actual_distortion (test_real_vision_geometry.Projection) ... ok
+test_range_is_euclidean_not_pixel_error_or_just_depth (test_real_vision_geometry.Projection) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.187s
+
+OK

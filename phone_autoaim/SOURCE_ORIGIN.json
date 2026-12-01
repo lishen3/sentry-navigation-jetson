@@ -1,0 +1,891 @@
+{
+  "source_repository": "https://github.com/lishen3/sentry-autonomy",
+  "source_commit": "16a862c41ee40e7dbe52395e78f1a5645b069743",
+  "selected_packages": [
+    "auto_aim_interfaces",
+    "armor_detector_opencv",
+    "sentry_daheng_camera",
+    "sentry_real_vision",
+    "sentry_tongji_autoaim"
+  ],
+  "source_files": {
+    "LICENSE": {
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "jetson_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_for_jetson": false
+    },
+    "NOTICE": {
+      "source_sha256": "c19b85cc75ccc2bd0920ecb1b2e076bd4b411d52b7a9c826044762a056ea9e44",
+      "git_blob_sha": "1eae15b3836003d90282d229f6903f19a61e6e9a",
+      "jetson_sha256": "c19b85cc75ccc2bd0920ecb1b2e076bd4b411d52b7a9c826044762a056ea9e44",
+      "modified_for_jetson": false
+    },
+    "THIRD_PARTY.md": {
+      "source_sha256": "008e40f728428c34906d03c581ea644bfa70617020ffc6566cd89471f3a6449a",
+      "git_blob_sha": "0d5037b11b0392bee4ea7ad9009264ba344884b6",
+      "jetson_sha256": "008e40f728428c34906d03c581ea644bfa70617020ffc6566cd89471f3a6449a",
+      "modified_for_jetson": false
+    },
+    "calibrate_daheng_camera.sh": {
+      "source_sha256": "25d97d2188f152453c17af2c43f85273b1ebba957ca3de131e69fb3df48151e7",
+      "git_blob_sha": "c0a9cf3e7d7dcd076a28753f36f312724f61cf49",
+      "jetson_sha256": "25d97d2188f152453c17af2c43f85273b1ebba957ca3de131e69fb3df48151e7",
+      "modified_for_jetson": false
+    },
+    "docs/DAHENG_CAMERA.md": {
+      "source_sha256": "6ea27005d4f58f46e5af7c05e0ecc1e9e660deeae220ebfe2df20e8fb3936a07",
+      "git_blob_sha": "e50f9babeca780dcd3eabd2343f364a9d1394376",
+      "jetson_sha256": "b9776d02432de00b91972a5a1b3a4c5bf5c46d66228141c54856ae3e2280be01",
+      "modified_for_jetson": true
+    },
+    "docs/PHONE_ARMOR.md": {
+      "source_sha256": "d6e6875708aa5e312dca26555c507db0e30e37692b90bace03dbb1ebcef4e31d",
+      "git_blob_sha": "326f55b9d8d7c6dd79e5e0e1f722bf03b61adc03",
+      "jetson_sha256": "3d0b79a3a778cea14983d4c5628aa610a94432f502dc1215ff367c691149ca5e",
+      "modified_for_jetson": true
+    },
+    "docs/PHONE_DIAGNOSTICS_20261129.md": {
+      "source_sha256": "5b491b5f5eff10c4ead9268233555f0e464eb79dd3a0adccbe44854e799aeb7b",
+      "git_blob_sha": "3c2e9046da825b3f1f1cfc7fb00fb70b435d616e",
+      "jetson_sha256": "26349017bf8708f6f66a2cf5676b3a0c4f958ba2e0364eec75cc784bcfb9b718",
+      "modified_for_jetson": true
+    },
+    "docs/PHONE_HSV_20261130.md": {
+      "source_sha256": "7e74c485cd50d1015ae84fa11f721b9c496a3127e9d441abbc7785ee357ba26d",
+      "git_blob_sha": "606f1f75a6493e2e6d7e56f94aff7a0366d2b507",
+      "jetson_sha256": "3a60e7a8c40f94b3165807c380e4920cc2658c24037ed6b3850d1ee93e7c5800",
+      "modified_for_jetson": true
+    },
+    "docs/TONGJI_AUTOAIM.md": {
+      "source_sha256": "061742f57185aedc7876aed44c07dc53faf962ae260b20f4572b5b8f99f61281",
+      "git_blob_sha": "7f4fedf9cf24d7246e1cc28c98c446c30f898742",
+      "jetson_sha256": "c779fdf0c365497749057c9af8958c7f29f3cfa8ebee3e048617325a530d3df3",
+      "modified_for_jetson": true
+    },
+    "scripts/cameracalibrator_daheng.py": {
+      "source_sha256": "b9cfe63656901189e3613b2d0bedbe0f02eb40bbd36743a1ef0de146dd282a2a",
+      "git_blob_sha": "5059e46aad656f85cc5700042190ceceff7f03d2",
+      "jetson_sha256": "b9cfe63656901189e3613b2d0bedbe0f02eb40bbd36743a1ef0de146dd282a2a",
+      "modified_for_jetson": false
+    },
+    "scripts/check_daheng_environment.py": {
+      "source_sha256": "4fabc5ccc734f59a409374f31291c6ced596b8f650b168e24ad0e3814cc98d81",
+      "git_blob_sha": "e92e53a2152176a89d1f048599c4b29e252520aa",
+      "jetson_sha256": "4fabc5ccc734f59a409374f31291c6ced596b8f650b168e24ad0e3814cc98d81",
+      "modified_for_jetson": false
+    },
+    "scripts/daheng_circle_grid.py": {
+      "source_sha256": "12c55e10364c83e205e1a4b4388447f995732e7930013a61850ca40d06a54170",
+      "git_blob_sha": "fbded394828983089572a8ce94302c60c7ff21ec",
+      "jetson_sha256": "12c55e10364c83e205e1a4b4388447f995732e7930013a61850ca40d06a54170",
+      "modified_for_jetson": false
+    },
+    "scripts/daheng_env.sh": {
+      "source_sha256": "4a92d06d0a386a738877e79ad951b2ef208c36205eb521f87177634efb682f9b",
+      "git_blob_sha": "e3b34faf8b18a55e5e88da97422ad628c3947deb",
+      "jetson_sha256": "4a92d06d0a386a738877e79ad951b2ef208c36205eb521f87177634efb682f9b",
+      "modified_for_jetson": false
+    },
+    "scripts/run_daheng_calibration.py": {
+      "source_sha256": "4b28a88aae940a2bd752e1f7fd1f9b8120d3a862245661ac8bfb6bdcd3c8db41",
+      "git_blob_sha": "5e61304dfb056123d28125248ccac01ea118117a",
+      "jetson_sha256": "4b28a88aae940a2bd752e1f7fd1f9b8120d3a862245661ac8bfb6bdcd3c8db41",
+      "modified_for_jetson": false
+    },
+    "scripts/run_daheng_session.py": {
+      "source_sha256": "8d2b20251e41210fd6bcc81169143540f07ad8af76ae7990d8d169c4da57a2ca",
+      "git_blob_sha": "5c6293be5bc0855678cd09ff45925dbfd0574126",
+      "jetson_sha256": "8d2b20251e41210fd6bcc81169143540f07ad8af76ae7990d8d169c4da57a2ca",
+      "modified_for_jetson": false
+    },
+    "scripts/run_daheng_vision.py": {
+      "source_sha256": "b381701f49bc9e3d822e701cc9910f61419291450704d75c55da9957551f23fb",
+      "git_blob_sha": "ddc3ca21ccd4cf317315f6c86f8cee6e7825d61d",
+      "jetson_sha256": "044730792418ba4aff189bfc685877acf7f4c77539a219e060eee9c4fceb06f4",
+      "modified_for_jetson": true
+    },
+    "sources.lock.json": {
+      "source_sha256": "e61fa4b79524652feb6953a7cec0e89663561cc6fdd0a828ad6e1782b9267710",
+      "git_blob_sha": "a157bb901850fc66df12f8da778774ded25f7fff",
+      "jetson_sha256": "e61fa4b79524652feb6953a7cec0e89663561cc6fdd0a828ad6e1782b9267710",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/.clang-format": {
+      "source_sha256": "39d316067e73187125a7f222d954478052f55cd25e2831c3a44578f5f173d5c3",
+      "git_blob_sha": "aea802ff3a08d7a635838eeb7bd7f021c011ff56",
+      "jetson_sha256": "39d316067e73187125a7f222d954478052f55cd25e2831c3a44578f5f173d5c3",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/.clang-tidy": {
+      "source_sha256": "dd6960f5e4722bfbe1087c0c7c8fd6f4929a2684f693e64724675686bc306f2f",
+      "git_blob_sha": "d805018a77fa1a5fe2de1219d3536c6049fac889",
+      "jetson_sha256": "dd6960f5e4722bfbe1087c0c7c8fd6f4929a2684f693e64724675686bc306f2f",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/CMakeLists.txt": {
+      "source_sha256": "944374bc576d637eaf43c72bc1f1e7ed92dcca0fa37a828ed8771d86f1b22fa1",
+      "git_blob_sha": "2d4ea51eec798801723bac78ab0a24b553edd090",
+      "jetson_sha256": "944374bc576d637eaf43c72bc1f1e7ed92dcca0fa37a828ed8771d86f1b22fa1",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/README.md": {
+      "source_sha256": "9f9d1aac88f92319698ccc3444059494948bed6da74ff87d30448268c970956f",
+      "git_blob_sha": "3d1e8b2b05fd4b04e1311e1206bddb68bcfcb07b",
+      "jetson_sha256": "9f9d1aac88f92319698ccc3444059494948bed6da74ff87d30448268c970956f",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/blue.png": {
+      "source_sha256": "f257bc67657cbdf8d71c8624beefecbec1a41aa288b612d7a858012209fe777a",
+      "git_blob_sha": "f10db162877506c2ea345cb34756932da114f64c",
+      "jetson_sha256": "f257bc67657cbdf8d71c8624beefecbec1a41aa288b612d7a858012209fe777a",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/gray_bin.png": {
+      "source_sha256": "d45d9a171153de0b5bd32fbe5e92b46c1d32e10e354f5dfe6f807b1f067e8281",
+      "git_blob_sha": "5c35e71b141eb88f910f780f8fa515a6cb6bd0ca",
+      "jetson_sha256": "d45d9a171153de0b5bd32fbe5e92b46c1d32e10e354f5dfe6f807b1f067e8281",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/hsv_bin.png": {
+      "source_sha256": "93d376bc03b4ecf61645e7af72981fb29c59dbb923a19620dc576006db8b197c",
+      "git_blob_sha": "075e1c63055946a715cb379aa833852aac7a058c",
+      "jetson_sha256": "93d376bc03b4ecf61645e7af72981fb29c59dbb923a19620dc576006db8b197c",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/model.svg": {
+      "source_sha256": "9eb9386118b7f8e2c7986a324685a9f6faa69e853987ece9771b1155631e87c0",
+      "git_blob_sha": "99e221336da6e69f31817e30e7c732c532b59af5",
+      "jetson_sha256": "9eb9386118b7f8e2c7986a324685a9f6faa69e853987ece9771b1155631e87c0",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/num_bin.png": {
+      "source_sha256": "57b75350b9d2967be6b57a8956c1d368ec2b52bed634976c59353fb4328449b7",
+      "git_blob_sha": "1d47d994d8c9bc4fbf9da7518589a01deddd3a01",
+      "jetson_sha256": "57b75350b9d2967be6b57a8956c1d368ec2b52bed634976c59353fb4328449b7",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/num_raw.png": {
+      "source_sha256": "3df506a903e2aa76465775c5988d6f7727a0630114c98cfc4c60077ddb973e16",
+      "git_blob_sha": "302c852809912c3c88cd3a570f03975bfd76a631",
+      "jetson_sha256": "3df506a903e2aa76465775c5988d6f7727a0630114c98cfc4c60077ddb973e16",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/num_roi.png": {
+      "source_sha256": "0581f27192e81e6b629d00a9859971048d4c014baa679dd0da4af5acb22f9935",
+      "git_blob_sha": "b542bc5a6fb2e22d61da82def46d1513a77070bc",
+      "jetson_sha256": "0581f27192e81e6b629d00a9859971048d4c014baa679dd0da4af5acb22f9935",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/num_warp.png": {
+      "source_sha256": "8a7dcae74cd7a72da87958922cbe18225793bfdda678d990f0cd001309ad4784",
+      "git_blob_sha": "3fe6d74a542b6d4bd9799b61f62d2b58100b020a",
+      "jetson_sha256": "8a7dcae74cd7a72da87958922cbe18225793bfdda678d990f0cd001309ad4784",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/raw.png": {
+      "source_sha256": "625731edbb5d2d5c66162999d23532fbc79203a742fd20ffe37ebb769302e58b",
+      "git_blob_sha": "af656a07c38c7209a01fd5f829493e94ec7da866",
+      "jetson_sha256": "625731edbb5d2d5c66162999d23532fbc79203a742fd20ffe37ebb769302e58b",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/red.png": {
+      "source_sha256": "7671227703ddd2e44ebfd4d12f1fff9d9ed37f21253465ddca74364795d0defc",
+      "git_blob_sha": "6e6bca0769958effd47ca1327a879cc6096b725e",
+      "jetson_sha256": "7671227703ddd2e44ebfd4d12f1fff9d9ed37f21253465ddca74364795d0defc",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/result.png": {
+      "source_sha256": "87d10a223c64b882da8188d5c08d4ba5be45348c7a3f1a7536cc48824633db87",
+      "git_blob_sha": "df8bb143aa7f65a767daffbaf92be117c22b481d",
+      "jetson_sha256": "87d10a223c64b882da8188d5c08d4ba5be45348c7a3f1a7536cc48824633db87",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/train_acc.png": {
+      "source_sha256": "b9f966ea08cb31bf46ec4403e7742023fba42a8114b593f20e15a2c35dfcd841",
+      "git_blob_sha": "5814d6b8f291ae3949764881bb67ded43178eb52",
+      "jetson_sha256": "b9f966ea08cb31bf46ec4403e7742023fba42a8114b593f20e15a2c35dfcd841",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/train_loss.png": {
+      "source_sha256": "f82654b7666f32c7af305c6a9409034ea1c95008f9c9344ebce745a1d76a8529",
+      "git_blob_sha": "12a5c6be825c604bf7fb89d1354a96ef2ff9b849",
+      "jetson_sha256": "f82654b7666f32c7af305c6a9409034ea1c95008f9c9344ebce745a1d76a8529",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/val_acc.png": {
+      "source_sha256": "d9353fde2ab6d33a21b5fa26a304d748e6da55ad0d67a8cfd73e6ad8149b19aa",
+      "git_blob_sha": "c77a786569321fbb8fdc16777f3eb3248c3b31f0",
+      "jetson_sha256": "d9353fde2ab6d33a21b5fa26a304d748e6da55ad0d67a8cfd73e6ad8149b19aa",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/docs/val_loss.png": {
+      "source_sha256": "35806775ae3a5cb9e319d6887a9ab3ee961a7a7345465642c36abb6a7b152e1a",
+      "git_blob_sha": "28793eb56fa3dc784edfdd475b1db054d3279bf5",
+      "jetson_sha256": "35806775ae3a5cb9e319d6887a9ab3ee961a7a7345465642c36abb6a7b152e1a",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/include/armor_detector_opencv/armor.hpp": {
+      "source_sha256": "1c7616af231d7dea66e52d0614b2252d9cf3b868eed916d8d79338870f009d8b",
+      "git_blob_sha": "f1a1e6f6a198fb724c5f5c63d78948f5324cf545",
+      "jetson_sha256": "1c7616af231d7dea66e52d0614b2252d9cf3b868eed916d8d79338870f009d8b",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/include/armor_detector_opencv/detector.hpp": {
+      "source_sha256": "1a130d080b708ff33918132929acdba175018b37beadd5dda5b4aad99b1c333d",
+      "git_blob_sha": "161422dcbfc34818d019484479441163a385cf00",
+      "jetson_sha256": "1a130d080b708ff33918132929acdba175018b37beadd5dda5b4aad99b1c333d",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/include/armor_detector_opencv/detector_node.hpp": {
+      "source_sha256": "400423d9a3ef9fa15496a284b5944783a7d72359f8a6f325ff484297c46dc126",
+      "git_blob_sha": "8ecdd9bdb6382d06dd5dc8d436f913c3fa0717d6",
+      "jetson_sha256": "400423d9a3ef9fa15496a284b5944783a7d72359f8a6f325ff484297c46dc126",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/include/armor_detector_opencv/number_classifier.hpp": {
+      "source_sha256": "e18cf127fdeda16f0c5c0d88667ddc864901825accda2caca6cb05f7388ffb23",
+      "git_blob_sha": "dc8381233b1b0b5da671bd2213f98c156515c54a",
+      "jetson_sha256": "e18cf127fdeda16f0c5c0d88667ddc864901825accda2caca6cb05f7388ffb23",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/include/armor_detector_opencv/pnp_solver.hpp": {
+      "source_sha256": "88525ad5f115a38e8ddd7b3fccae236dad83f3c3f139b501bddf50214405cf11",
+      "git_blob_sha": "7645c95bdd5228ab9ce5f800f849e4c11073f34d",
+      "jetson_sha256": "88525ad5f115a38e8ddd7b3fccae236dad83f3c3f139b501bddf50214405cf11",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/model/label.txt": {
+      "source_sha256": "f4454b56312b613ea8c457c966c88ca0deeb0aa3072f5a60ca2b6706eb95e25d",
+      "git_blob_sha": "4a2c3fb116889f11935611a97796ecbac0719487",
+      "jetson_sha256": "f4454b56312b613ea8c457c966c88ca0deeb0aa3072f5a60ca2b6706eb95e25d",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/model/mlp.onnx": {
+      "source_sha256": "b3250176ea8fdbe6d1585be954363757ff6a8245a81e8797f16cea601976d47a",
+      "git_blob_sha": "208938074588d0e03264b3fd9ebd1a3b56b5ed8b",
+      "jetson_sha256": "b3250176ea8fdbe6d1585be954363757ff6a8245a81e8797f16cea601976d47a",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/package.xml": {
+      "source_sha256": "1457e746b9288bb2d1665df2d8cd8fcb9ea44fecb2f9d2db53a01c44ff8c962a",
+      "git_blob_sha": "43b5a8aa04733424954a997da8dedb69d204bfdc",
+      "jetson_sha256": "1457e746b9288bb2d1665df2d8cd8fcb9ea44fecb2f9d2db53a01c44ff8c962a",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/src/detector.cpp": {
+      "source_sha256": "659a2637e9cae7abd41afe1a86cf8519978c84a753df97617962218bd5a6f9bd",
+      "git_blob_sha": "43a180e53bf60d1dfdb8df17a641a5e7ab864e19",
+      "jetson_sha256": "659a2637e9cae7abd41afe1a86cf8519978c84a753df97617962218bd5a6f9bd",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/src/detector_node.cpp": {
+      "source_sha256": "99e1284689fb9c6b9dd84602e49feecbc2974582bc629e7e03e254f2e6783e3e",
+      "git_blob_sha": "7ebbd77b25db83e4a6361428d5ec3ebcbc78626a",
+      "jetson_sha256": "99e1284689fb9c6b9dd84602e49feecbc2974582bc629e7e03e254f2e6783e3e",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/src/number_classifier.cpp": {
+      "source_sha256": "f2d28ad665475bb00796f93e812d1f0a9a531291b9245caab813e8c49e157fcc",
+      "git_blob_sha": "5b5b05c6984f0c3d8a03f654222670a5a538e216",
+      "jetson_sha256": "f2d28ad665475bb00796f93e812d1f0a9a531291b9245caab813e8c49e157fcc",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/src/pnp_solver.cpp": {
+      "source_sha256": "2594fd434b98de741eed0485c02b7925a1232353f0bd45c9a47ed084f6472b5d",
+      "git_blob_sha": "542a0f5c6d59187ef7a38ad96088c802ed914b19",
+      "jetson_sha256": "2594fd434b98de741eed0485c02b7925a1232353f0bd45c9a47ed084f6472b5d",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/test/test_node_startup.cpp": {
+      "source_sha256": "2dc1c68031df054aa9bcfc42653fb68b8dc773ffb39b3e323f70b8f13f272f97",
+      "git_blob_sha": "73bc727a4672e0b5bf4cea7e5056d9ee887b838e",
+      "jetson_sha256": "2dc1c68031df054aa9bcfc42653fb68b8dc773ffb39b3e323f70b8f13f272f97",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/test/test_number_cls.cpp": {
+      "source_sha256": "2cd08f2d95452aa99562813ca4fe931c5ba5878c38efbfc29b4c317e319237d2",
+      "git_blob_sha": "bc0026d3699e431f7fe71f550dbbe21c56fababd",
+      "jetson_sha256": "2cd08f2d95452aa99562813ca4fe931c5ba5878c38efbfc29b4c317e319237d2",
+      "modified_for_jetson": false
+    },
+    "src/armor_detector_opencv/test/test_real_pnp.cpp": {
+      "source_sha256": "c899a67db91cc5fd7249cbb8ad5d86dd8d8f25c019afe41e3ee451fd72b8f4ce",
+      "git_blob_sha": "fa5a0914d9f194bb84a49334b236fde739e32eb9",
+      "jetson_sha256": "c899a67db91cc5fd7249cbb8ad5d86dd8d8f25c019afe41e3ee451fd72b8f4ce",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/CMakeLists.txt": {
+      "source_sha256": "4f13d3f342965c383e9a65c770c07d9a6978630c062442bcf405c5fdedadc766",
+      "git_blob_sha": "0545379e39645f15ba0f6a949048e39e63f60125",
+      "jetson_sha256": "4f13d3f342965c383e9a65c770c07d9a6978630c062442bcf405c5fdedadc766",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/Armor.msg": {
+      "source_sha256": "0bb71122d45974543b3be054888a6e1b29b64edd9835c3362e2eccdd15ed11c8",
+      "git_blob_sha": "723f523723556e1e1d5b13eebde5da8f505c99ef",
+      "jetson_sha256": "0bb71122d45974543b3be054888a6e1b29b64edd9835c3362e2eccdd15ed11c8",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/Armors.msg": {
+      "source_sha256": "940745482c339562eb706025a4f96eb6ed21e4c24aed47486efdc250fbe6c525",
+      "git_blob_sha": "0a70d30bb9328cbc658d5b75abe94ad2608825d9",
+      "jetson_sha256": "940745482c339562eb706025a4f96eb6ed21e4c24aed47486efdc250fbe6c525",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/DebugArmor.msg": {
+      "source_sha256": "eabb29f20f166af2832c672bba4d7806edda0b75d96f31f5a5d1dd74f7252de8",
+      "git_blob_sha": "cf96eeca67c9f856bf6fd791b8888315d05e5df3",
+      "jetson_sha256": "eabb29f20f166af2832c672bba4d7806edda0b75d96f31f5a5d1dd74f7252de8",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/DebugArmors.msg": {
+      "source_sha256": "ab5e2bd78f1970a8efc43c658ba5dec2c226486925c11a5bfd5c825336152da5",
+      "git_blob_sha": "e12e300f5ba721c84cfb7b3880c26a74f7a0abc0",
+      "jetson_sha256": "ab5e2bd78f1970a8efc43c658ba5dec2c226486925c11a5bfd5c825336152da5",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/DebugLight.msg": {
+      "source_sha256": "914575280aabf4f8d39b43593f1c5a4fa05f79f09b1aa8bbbe6513e437329b05",
+      "git_blob_sha": "c876dbc85fbaf871dcb32e291f7556fd655eddd3",
+      "jetson_sha256": "914575280aabf4f8d39b43593f1c5a4fa05f79f09b1aa8bbbe6513e437329b05",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/DebugLights.msg": {
+      "source_sha256": "33835665f4b33944348bc3eeaad83e958eb987b3a9fde3d9f92bb5b98d0f09a7",
+      "git_blob_sha": "14e31ce8ce5f263a301e3f0bb583f5d4e4836ca5",
+      "jetson_sha256": "33835665f4b33944348bc3eeaad83e958eb987b3a9fde3d9f92bb5b98d0f09a7",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/Target.msg": {
+      "source_sha256": "86d06e63ac9c42d255059b1b839e7fbf07bf4d21ff7dda8ad428922d20545543",
+      "git_blob_sha": "fc9926bdc5ad6d0b2a2725d0b15bab2967140887",
+      "jetson_sha256": "86d06e63ac9c42d255059b1b839e7fbf07bf4d21ff7dda8ad428922d20545543",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/msg/TrackerInfo.msg": {
+      "source_sha256": "fe57384faf935f269da61485e45e35f2be75d6c86fbda7518733be3a81f6f94b",
+      "git_blob_sha": "5d6bc35074624ff7ee519a8af9ddce7a7206e4e4",
+      "jetson_sha256": "fe57384faf935f269da61485e45e35f2be75d6c86fbda7518733be3a81f6f94b",
+      "modified_for_jetson": false
+    },
+    "src/auto_aim_interfaces/package.xml": {
+      "source_sha256": "4bde7772b68a5744b086bc76d90b4ac84734bf2c63dbedd6e39d097aedf556af",
+      "git_blob_sha": "9b4f44fa9c3dba30d73550d03e07aac99441faf5",
+      "jetson_sha256": "4bde7772b68a5744b086bc76d90b4ac84734bf2c63dbedd6e39d097aedf556af",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/config/mer2_630.yaml": {
+      "source_sha256": "3349e3ffc5fed9046e2c84849372e832406d25aabec048cd20db0f67d3a83da7",
+      "git_blob_sha": "2bb053d17b78b96d564c885f15b021203cfe7212",
+      "jetson_sha256": "3349e3ffc5fed9046e2c84849372e832406d25aabec048cd20db0f67d3a83da7",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/launch/camera.launch.py": {
+      "source_sha256": "8e065a7313f1d77c49a4103d5687c62375e99f041d16a7fbf9d30541e147e4a5",
+      "git_blob_sha": "49d8095314453233cf3262c3123aa3ac16d83281",
+      "jetson_sha256": "8e065a7313f1d77c49a4103d5687c62375e99f041d16a7fbf9d30541e147e4a5",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/package.xml": {
+      "source_sha256": "12616eb5efa01a9d766668640bf5500fde0ce279ce88a5ac49ea5fa09474cc4c",
+      "git_blob_sha": "ad0e9275c63753c9084d172a045b5a881aad0559",
+      "jetson_sha256": "12616eb5efa01a9d766668640bf5500fde0ce279ce88a5ac49ea5fa09474cc4c",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/resource/sentry_daheng_camera": {
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "jetson_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/sentry_daheng_camera/__init__.py": {
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "jetson_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/sentry_daheng_camera/backend.py": {
+      "source_sha256": "77dc0014bf5259a0afedade714229baf8286fba16345731c48a01a067db283e4",
+      "git_blob_sha": "c237d8c84b3e2bdf48b51e21cb8d0e766ea728ea",
+      "jetson_sha256": "77dc0014bf5259a0afedade714229baf8286fba16345731c48a01a067db283e4",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/sentry_daheng_camera/calibration.py": {
+      "source_sha256": "96850ae563cd0ecce4e475510753bb8c30bbc7cf138d8e14a49d3390c833feaa",
+      "git_blob_sha": "0fa953a88e669869a05d6eb7b62394ba5a063f0a",
+      "jetson_sha256": "96850ae563cd0ecce4e475510753bb8c30bbc7cf138d8e14a49d3390c833feaa",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/sentry_daheng_camera/node.py": {
+      "source_sha256": "8758763d38b74d52d0114e12e179348e23cc0be654ae4f963dd7ffd977cde0f3",
+      "git_blob_sha": "4c47ccc31159575503d83adaf9d8216f303e8dda",
+      "jetson_sha256": "8758763d38b74d52d0114e12e179348e23cc0be654ae4f963dd7ffd977cde0f3",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/setup.cfg": {
+      "source_sha256": "3b3cd7244cb599e75a4cc2384ff8b2115ee02b6bb4525cecd15291b3918c3196",
+      "git_blob_sha": "a3b088f69847344e381fbe2913d9b2983ddb0ca7",
+      "jetson_sha256": "3b3cd7244cb599e75a4cc2384ff8b2115ee02b6bb4525cecd15291b3918c3196",
+      "modified_for_jetson": false
+    },
+    "src/sentry_daheng_camera/setup.py": {
+      "source_sha256": "921377ae2d3f8354046516f9aae7644b770f8357c17e06a9ea914b08fa1d1a92",
+      "git_blob_sha": "fc9a709e6e31054baf8dd5c2b3c2d66c482bfe60",
+      "jetson_sha256": "921377ae2d3f8354046516f9aae7644b770f8357c17e06a9ea914b08fa1d1a92",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/config/detector.yaml": {
+      "source_sha256": "e982ffa228115905f1e9bc92f65b0e3504ccb13e90b81ab689b73b50a2033d41",
+      "git_blob_sha": "ed4cfb612597a1ce787f90854aa0fa278d97f7e6",
+      "jetson_sha256": "e982ffa228115905f1e9bc92f65b0e3504ccb13e90b81ab689b73b50a2033d41",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/config/phone_detector.yaml": {
+      "source_sha256": "9553d4fabfd5a453fa6e5d0fbe67a24a1d1aebf0c36cb1133c399d12342b31ae",
+      "git_blob_sha": "c4c07acb28d2f79a1421a6d12611bd023facda9a",
+      "jetson_sha256": "9553d4fabfd5a453fa6e5d0fbe67a24a1d1aebf0c36cb1133c399d12342b31ae",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/package.xml": {
+      "source_sha256": "db6e1941df4e42cc15fc5b74db4ead309f868dee2a0097e0026df15664dffed8",
+      "git_blob_sha": "fefe44bc2fa0763e49b805590a543e276e9cc945",
+      "jetson_sha256": "db6e1941df4e42cc15fc5b74db4ead309f868dee2a0097e0026df15664dffed8",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/resource/sentry_real_vision": {
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "jetson_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/sentry_real_vision/__init__.py": {
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "jetson_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/sentry_real_vision/geometry.py": {
+      "source_sha256": "5a2c607c2a4720bf7dcc062611b34af492257ed4f99d39c42c85b5fb3d595f57",
+      "git_blob_sha": "3c4b2418a32efdea03b3ce07246204c4871dea98",
+      "jetson_sha256": "5a2c607c2a4720bf7dcc062611b34af492257ed4f99d39c42c85b5fb3d595f57",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/sentry_real_vision/view.py": {
+      "source_sha256": "3d77cbd0b391888ee282b4ac5f82e3ae3f775ad56b1e55f45130c632756163a6",
+      "git_blob_sha": "6fb98da52211e049b576bbc841fe8eda333fcff8",
+      "jetson_sha256": "3d77cbd0b391888ee282b4ac5f82e3ae3f775ad56b1e55f45130c632756163a6",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/setup.cfg": {
+      "source_sha256": "aaed301b1ebea1398edfc0937516673d5f45958fb063df8155f0fef9f5917be8",
+      "git_blob_sha": "605d94492654a3cec256f619c4d19d5b47be8ca0",
+      "jetson_sha256": "aaed301b1ebea1398edfc0937516673d5f45958fb063df8155f0fef9f5917be8",
+      "modified_for_jetson": false
+    },
+    "src/sentry_real_vision/setup.py": {
+      "source_sha256": "685c7e46f4e81faf223a903d32e70fadd8baae41b5405799f43001b6528a168a",
+      "git_blob_sha": "4924cafb4791fad8e335c045d65b62eb9bc992d4",
+      "jetson_sha256": "685c7e46f4e81faf223a903d32e70fadd8baae41b5405799f43001b6528a168a",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/CMakeLists.txt": {
+      "source_sha256": "39dd6768123f30546dec64a1866b806c96db6c987e109b2f32434f6570139eaf",
+      "git_blob_sha": "b508d02a0765425c84c4a915fe634b26bf9310dc",
+      "jetson_sha256": "6a8c2a3f333dc56c3f7efa286d050413cdad6f8a4a2eec90c581774d29ce9af7",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/config/core.yaml": {
+      "source_sha256": "95127c1bd4d077c7422e39cac28fa03bced126c9b5126d5000ad414b6c7fdd2d",
+      "git_blob_sha": "9134c805440e3956c3ff7c0282198f262571a6d1",
+      "jetson_sha256": "95127c1bd4d077c7422e39cac28fa03bced126c9b5126d5000ad414b6c7fdd2d",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/nodes/tongji_view.py": {
+      "source_sha256": "8f71f53b5fb7c5a65e28b093e419364e6a724622c254c4fab29b6b7537e16057",
+      "git_blob_sha": "9d42965ead2941840eefb084c6b8abf1600a7020",
+      "jetson_sha256": "8f71f53b5fb7c5a65e28b093e419364e6a724622c254c4fab29b6b7537e16057",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/package.xml": {
+      "source_sha256": "a697c99752fbe6d4abd9c6755e8d241a080de52c5cce50875638624782d8991b",
+      "git_blob_sha": "e4a27292ee76dae1853da7c40ee8104d17faa1a5",
+      "jetson_sha256": "a697c99752fbe6d4abd9c6755e8d241a080de52c5cce50875638624782d8991b",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/src/node.cpp": {
+      "source_sha256": "d1593d054f5f7ba2271d767e9449e401d1f3004847c1427c34745d4510f359a6",
+      "git_blob_sha": "3835627d5df1ac91feca76ce59e27599dd762fce",
+      "jetson_sha256": "d17bdff75b4195ec211c3e3ab252f347da5f610fb3400dff13eff655cda055bf",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/test/test_core.cpp": {
+      "source_sha256": "fc08484db2953d6bd02c1a43c4dffbd96ac97cbe7450f7216b41b33c2a61b027",
+      "git_blob_sha": "ef1b0715e6c0f91cf0f3e7174a460152ce488f42",
+      "jetson_sha256": "75c07adfd861b2ffe008f00f074fb498aee5ff9d326eaa8b1e32c0e1c4caa3e7",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/LICENSE": {
+      "source_sha256": "0fa08b8ec95308eb75b21b2a5254928c6107afa362765245cbde8959e087776f",
+      "git_blob_sha": "c61fcfef9c8e8204931fec70ad72400b5ad79d60",
+      "jetson_sha256": "0fa08b8ec95308eb75b21b2a5254928c6107afa362765245cbde8959e087776f",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/assets/tiny_resnet.onnx": {
+      "source_sha256": "9f45670da9e61f31b60c12efb08c8a7522ff56cc220c7fa9907283ce7e730179",
+      "git_blob_sha": "1c2e6ec60e7c97e510885b2949a9fea101cc4f49",
+      "jetson_sha256": "9f45670da9e61f31b60c12efb08c8a7522ff56cc220c7fa9907283ce7e730179",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/assets/yolo11.bin": {
+      "source_sha256": "ace99cf0ce36a7ac5deb0d779ef0a15e952a67da9f57f6e16119e093d713963c",
+      "git_blob_sha": "9ce81f1730c9473dd103a28c300d02b695375155",
+      "jetson_sha256": "ace99cf0ce36a7ac5deb0d779ef0a15e952a67da9f57f6e16119e093d713963c",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/assets/yolo11.xml": {
+      "source_sha256": "c513dea404aa704d7e4923441b4b51a0f1c3ee54186f5215a04048c297a239c0",
+      "git_blob_sha": "e3e3391cc56b092fbf006a3153c4a7a132545c96",
+      "jetson_sha256": "c513dea404aa704d7e4923441b4b51a0f1c3ee54186f5215a04048c297a239c0",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/io/command.hpp": {
+      "source_sha256": "28b27a6af8f4a7ca4b0f137e93bf15317fa8b99c015f99e8810b44db3191fb7e",
+      "git_blob_sha": "797ba2964721bfcab37004a7787031d554861f16",
+      "jetson_sha256": "28b27a6af8f4a7ca4b0f137e93bf15317fa8b99c015f99e8810b44db3191fb7e",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/readme.md": {
+      "source_sha256": "b47251289fb91b61f558f161f7491536ee5fb6ddc19aa5caa53224200180e66d",
+      "git_blob_sha": "043fe5b756959d9139c927fa3ca00f3deef95d78",
+      "jetson_sha256": "b47251289fb91b61f558f161f7491536ee5fb6ddc19aa5caa53224200180e66d",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.cpp": {
+      "source_sha256": "653c81995dab681112e103c0a5a3632ec805310604731346b92c3dfb33a57181",
+      "git_blob_sha": "217a3cc65afa96a32df0b36a27e9496b0bf74c21",
+      "jetson_sha256": "653c81995dab681112e103c0a5a3632ec805310604731346b92c3dfb33a57181",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/aimer.hpp": {
+      "source_sha256": "f934735c33d66cafd18c9bac54dd6857927e972cdfaeaa7fbc3e3fc92deebd2c",
+      "git_blob_sha": "ff19ee6542e35537be4f87af968031a6dfd5b150",
+      "jetson_sha256": "f934735c33d66cafd18c9bac54dd6857927e972cdfaeaa7fbc3e3fc92deebd2c",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/armor.cpp": {
+      "source_sha256": "12d0a16090dafd08dcc55dbcb453c49810816a81d919912d1f91c27444f12ff2",
+      "git_blob_sha": "e29ab05908a08e3e98b17bd84d32f4415e98634e",
+      "jetson_sha256": "12d0a16090dafd08dcc55dbcb453c49810816a81d919912d1f91c27444f12ff2",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/armor.hpp": {
+      "source_sha256": "01e1e5815d8ac12e1ed7ddff11a527107489a735ba25e06a7d3552d7a51d81ea",
+      "git_blob_sha": "acb78715b4fd02c5c49f9561add654b84cac60cb",
+      "jetson_sha256": "01e1e5815d8ac12e1ed7ddff11a527107489a735ba25e06a7d3552d7a51d81ea",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.cpp": {
+      "source_sha256": "e80b34effac3c57e25039def027d3e424d62ec61fb73c875746e2426e140e326",
+      "git_blob_sha": "957eea8bbdafa35a16128072d702d658811bfc0e",
+      "jetson_sha256": "b1d207104ffa61df255acdfd5094a9bc4ea2ff9df2b2cd3c35bf71c173eb0ab9",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/classifier.hpp": {
+      "source_sha256": "144d220575231cc3a6b80ceeb02637a07f57a9c0a071abaeea517e92d33570ef",
+      "git_blob_sha": "4c85264ce606916260f5dfad70d8eeafaf962965",
+      "jetson_sha256": "0a8ba26d9fea31172b57970807b8491f4e52cff40ea44b2dd9a1511b2e47495f",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.cpp": {
+      "source_sha256": "71ef9cb9dd911b9a0f05a633bdc717bf5d09a84cfee400a943c7a743375054a0",
+      "git_blob_sha": "17d2818bc4941ee2517db65d5c1d439d0b3d4dbe",
+      "jetson_sha256": "c1d88ce41e1fc45731fba8803f0fe667942a19b89b4f735a5c5e868c5ec89a0c",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/detector.hpp": {
+      "source_sha256": "206871735cff98b1cb53726a56b51c974cc3b119bdfda026a1826639c12757ee",
+      "git_blob_sha": "7b238d45e93fef239a63e06c9a7418287c5341b6",
+      "jetson_sha256": "206871735cff98b1cb53726a56b51c974cc3b119bdfda026a1826639c12757ee",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.cpp": {
+      "source_sha256": "0e693163ad2a2a45063b0cf6eb0a5b04704d06e95fcdfa5549ea32006d89fc02",
+      "git_blob_sha": "2b2d9bf33c98107a25df3fc727a5f2ab50d8b1c5",
+      "jetson_sha256": "0e693163ad2a2a45063b0cf6eb0a5b04704d06e95fcdfa5549ea32006d89fc02",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/shooter.hpp": {
+      "source_sha256": "c792677e16b059de00c70a28000c91944fb2f7054475c35a6e73041c12334c37",
+      "git_blob_sha": "cfc9f10cb64af567f4ad2af6a9ae280fa40b7246",
+      "jetson_sha256": "c792677e16b059de00c70a28000c91944fb2f7054475c35a6e73041c12334c37",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.cpp": {
+      "source_sha256": "33988bc5c1bafb56aef3725c728514600e9c7ddd0e20bc58215af08cd921a697",
+      "git_blob_sha": "0b392a65e888838e00dc879229a27715d60e0f16",
+      "jetson_sha256": "33988bc5c1bafb56aef3725c728514600e9c7ddd0e20bc58215af08cd921a697",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/solver.hpp": {
+      "source_sha256": "1eafb154f0f27e6c70b4267af3f5688f075168054f910ce80e5cf806c857f62c",
+      "git_blob_sha": "a68d40fcf805fd1fa498c0884a9a229addce8773",
+      "jetson_sha256": "1eafb154f0f27e6c70b4267af3f5688f075168054f910ce80e5cf806c857f62c",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/target.cpp": {
+      "source_sha256": "30217bc3b37da58195d5192db61361c8aedfdfcdd23effaf598a3265e958f586",
+      "git_blob_sha": "ff171727d82d70377d38ac9a6a834424df4bde9b",
+      "jetson_sha256": "30217bc3b37da58195d5192db61361c8aedfdfcdd23effaf598a3265e958f586",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/target.hpp": {
+      "source_sha256": "e37a30273ea26f0fa2399b0473a8c23dc07f3d4917b8840ee097b86bc6a0812a",
+      "git_blob_sha": "c881d7998a388cd42f6f95f5814692d10369e8d3",
+      "jetson_sha256": "e37a30273ea26f0fa2399b0473a8c23dc07f3d4917b8840ee097b86bc6a0812a",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.cpp": {
+      "source_sha256": "abd166aabade7433cedf71beacf8ff0d980a17a7aee7f4159507fff81517ae89",
+      "git_blob_sha": "e4ee989eed9df2883045b169b708e95bc3ab5be7",
+      "jetson_sha256": "abd166aabade7433cedf71beacf8ff0d980a17a7aee7f4159507fff81517ae89",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/tracker.hpp": {
+      "source_sha256": "552c8e5bb2af9f745b610c3abf89dc678b51a3382d5c3667010a2e9da2bfb9a3",
+      "git_blob_sha": "c260bf1a58b632584fb0e52d92ec3129897549f0",
+      "jetson_sha256": "552c8e5bb2af9f745b610c3abf89dc678b51a3382d5c3667010a2e9da2bfb9a3",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolo.hpp": {
+      "source_sha256": "fc4384eb2e9daac9d26e9b6c7c54f9455ba1c44df1316c1cb683adaa5f463afd",
+      "git_blob_sha": "888e4a1ccb3320c35b9785dfc9523a83410e6379",
+      "jetson_sha256": "fc4384eb2e9daac9d26e9b6c7c54f9455ba1c44df1316c1cb683adaa5f463afd",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.cpp": {
+      "source_sha256": "b36e162bdf69332a1dbbdfe8af4c1e1fdb0b402bf341117d7fb77b845e17702f",
+      "git_blob_sha": "d3952e96ee536f784d1b34e6ec64d773bce084d6",
+      "jetson_sha256": "4d75f54dfae8fd0d0f058e895701d1c45d436c867d2fc8204137f4afd84b6c54",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tasks/auto_aim/yolos/yolo11.hpp": {
+      "source_sha256": "907b9775ea87fbe485a18fde67b52c17fbd7030a01e927365b2799d25683168e",
+      "git_blob_sha": "4db6badfce7a4164233d19b29e02fff4d77594e4",
+      "jetson_sha256": "4deec54cff2a142be6fceb0852d61a3ce557300e2600b9e3e3fdbfaea0be7ed0",
+      "modified_for_jetson": true
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/extended_kalman_filter.cpp": {
+      "source_sha256": "b6811087ce10d3d5d8d99c03f5b4ccfb3184dee6b4d35fb5158c6248637b2918",
+      "git_blob_sha": "b73f40f28a60b6a4e8c8eda159846d4e543b0333",
+      "jetson_sha256": "b6811087ce10d3d5d8d99c03f5b4ccfb3184dee6b4d35fb5158c6248637b2918",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/extended_kalman_filter.hpp": {
+      "source_sha256": "f77603cfe239db8967d3b97706ec121f93e8700a77c05bc8811f277cc84b1c8a",
+      "git_blob_sha": "2fed9239ef3671e1f7a20059538f348cac415124",
+      "jetson_sha256": "f77603cfe239db8967d3b97706ec121f93e8700a77c05bc8811f277cc84b1c8a",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/img_tools.cpp": {
+      "source_sha256": "721a15b393c477023d28351265750233fe07e3352923f052bf38d99ace29c486",
+      "git_blob_sha": "81545f97ccadaade5eeae1427e6d7d5c953bd0c9",
+      "jetson_sha256": "721a15b393c477023d28351265750233fe07e3352923f052bf38d99ace29c486",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/img_tools.hpp": {
+      "source_sha256": "cfc83da10cd13050f81b64da416d3054acd68d12179ffd683beae145452b22d8",
+      "git_blob_sha": "13a3e8de13cac086d4059e9d643d3ccb5967c5e8",
+      "jetson_sha256": "cfc83da10cd13050f81b64da416d3054acd68d12179ffd683beae145452b22d8",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/logger.cpp": {
+      "source_sha256": "27aa2c122e126afc1e21c725df2963ffab00ff055b466b637b9509bf99a72512",
+      "git_blob_sha": "2cb9c795d3cf8fc3b1246c4b823bb8feacded45b",
+      "jetson_sha256": "27aa2c122e126afc1e21c725df2963ffab00ff055b466b637b9509bf99a72512",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/logger.hpp": {
+      "source_sha256": "e76dc1bf0b62a7acba11edb0169728fac11994f010db5c36f85f8bd06c8c2929",
+      "git_blob_sha": "5c87aee4469c8298fb4971d8aaea289bedcf6746",
+      "jetson_sha256": "e76dc1bf0b62a7acba11edb0169728fac11994f010db5c36f85f8bd06c8c2929",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/math_tools.cpp": {
+      "source_sha256": "84c7c8bf436d44a28edb3cc1c1b4ba34602869a70fda7e5ce0ed4a4f7c0df3b6",
+      "git_blob_sha": "992c0aacb2956101bea759a1fc87579f17e362ef",
+      "jetson_sha256": "84c7c8bf436d44a28edb3cc1c1b4ba34602869a70fda7e5ce0ed4a4f7c0df3b6",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/math_tools.hpp": {
+      "source_sha256": "ae6f1547040144dde4efe45724cef446532139d4bc7fcf6dd3fcd206ca4272dd",
+      "git_blob_sha": "ffb9b9f54113591e6239313450542c92d5e4f7fe",
+      "jetson_sha256": "ae6f1547040144dde4efe45724cef446532139d4bc7fcf6dd3fcd206ca4272dd",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/trajectory.cpp": {
+      "source_sha256": "15d70ca80bd7ebe5f25252ec47ca521b71c455b97e1dc32c0b293ba6d5377359",
+      "git_blob_sha": "2e289561d55672d1e8efcbb3337d241a1ba9be7c",
+      "jetson_sha256": "15d70ca80bd7ebe5f25252ec47ca521b71c455b97e1dc32c0b293ba6d5377359",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/tongji/tools/trajectory.hpp": {
+      "source_sha256": "7b7bc62fea446f2edbfe2d6bc25d7bed087e7978a6b248135ab7eb600100bf8b",
+      "git_blob_sha": "ed817cc3f78b882b2dde1f99aba37830684788ab",
+      "jetson_sha256": "7b7bc62fea446f2edbfe2d6bc25d7bed087e7978a6b248135ab7eb600100bf8b",
+      "modified_for_jetson": false
+    },
+    "src/sentry_tongji_autoaim/vendor/upstream.lock.json": {
+      "source_sha256": "1c3006b0342eecb7671a9b22eca1fd2f2b6276cc538a9cc0bf9e8cc9e91d6036",
+      "git_blob_sha": "4b5d7256cb7fd5f9eca189da4e41bf46e6b83c89",
+      "jetson_sha256": "1c3006b0342eecb7671a9b22eca1fd2f2b6276cc538a9cc0bf9e8cc9e91d6036",
+      "modified_for_jetson": false
+    },
+    "start_daheng_camera.sh": {
+      "source_sha256": "93b15e8683d30f6589c7cf343c6d00ed30a1cd5e5d728a3ad9a73c0def78fb0c",
+      "git_blob_sha": "406ad5c35ea6c1f174cd88f4ed79998d2afb6729",
+      "jetson_sha256": "93b15e8683d30f6589c7cf343c6d00ed30a1cd5e5d728a3ad9a73c0def78fb0c",
+      "modified_for_jetson": false
+    },
+    "start_daheng_vision.sh": {
+      "source_sha256": "6cb3bc7ca736e9cacbdfd1d5f71ae051c42e6a6cfbb08c4485f7ed5a25be78d4",
+      "git_blob_sha": "847e80535928b0d332d25d6a178c8f1476c6a8fe",
+      "jetson_sha256": "4b4e24d88c55688c115f76141da6baf87404268f35a7c92f43c0cd66c90fd60a",
+      "modified_for_jetson": true
+    },
+    "start_phone_armor.sh": {
+      "source_sha256": "e3e05a55f84a9bf04f05578581801ec39de5c4c847a51eb5edab382f4b7b558f",
+      "git_blob_sha": "cffcad46f930097aadd9f2cc1ac01fa391d2bd2e",
+      "jetson_sha256": "e3e05a55f84a9bf04f05578581801ec39de5c4c847a51eb5edab382f4b7b558f",
+      "modified_for_jetson": false
+    },
+    "tests/daheng_fakes.py": {
+      "source_sha256": "b48ad5bc8df3712f60c99b24f34b82db608811b03a89929e24edfe8f1b54ca92",
+      "git_blob_sha": "7c277a58a6fdc7ce0a415fb542a4eee0b0226590",
+      "jetson_sha256": "b48ad5bc8df3712f60c99b24f34b82db608811b03a89929e24edfe8f1b54ca92",
+      "modified_for_jetson": false
+    },
+    "tests/test_daheng_camera.py": {
+      "source_sha256": "d8f226ce05d00a9dcaa11e397d2a0d81b26a1835088813695f1b768661996fe6",
+      "git_blob_sha": "9bf2b8e1722ee895df4ded0f91fe418ad26638e1",
+      "jetson_sha256": "d8f226ce05d00a9dcaa11e397d2a0d81b26a1835088813695f1b768661996fe6",
+      "modified_for_jetson": false
+    },
+    "tests/test_daheng_circle_grid.py": {
+      "source_sha256": "2534928b5e3061bae94c98c44418d2b84e4d00df2a83a461845834e3b5ee1d06",
+      "git_blob_sha": "c49ac9db671dd98452d37eaf83a0115329833fb2",
+      "jetson_sha256": "2534928b5e3061bae94c98c44418d2b84e4d00df2a83a461845834e3b5ee1d06",
+      "modified_for_jetson": false
+    },
+    "tests/test_real_vision_geometry.py": {
+      "source_sha256": "658e30c0747dad7ed1a9454d1fc44878bb58473ab9ed7395427175027dc2153f",
+      "git_blob_sha": "2a7c0bfeda9b669342c07531110dc05f9db7acd3",
+      "jetson_sha256": "658e30c0747dad7ed1a9454d1fc44878bb58473ab9ed7395427175027dc2153f",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/MIT": {
+      "source_sha256": "8c48f56900b3ab7f75be0fced7b0f371bffa93bc8c828b3362ecdb60ea06a999",
+      "git_blob_sha": "89515b8d12b86124c61d06371aa8d2eb3aeddc92",
+      "jetson_sha256": "8c48f56900b3ab7f75be0fced7b0f371bffa93bc8c828b3362ecdb60ea06a999",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/gazebo-resources-LICENSE": {
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "jetson_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/pb2025_rm_vision-LICENSE": {
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "jetson_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/pb2025_rm_vision-NOTICE": {
+      "source_sha256": "b1c7030e26a1119c877b1c560ccf55eab10e1e69228d6f185d9d2f000ce57977",
+      "git_blob_sha": "cd78d1b5de12b91f098f032a45f96bda3d922fac",
+      "jetson_sha256": "b1c7030e26a1119c877b1c560ccf55eab10e1e69228d6f185d9d2f000ce57977",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/polarbear-resources-LICENSE": {
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "jetson_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_for_jetson": false
+    },
+    "third_party/licenses/rmoss_gazebo-LICENSE": {
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "jetson_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_for_jetson": false
+    },
+    "third_party/patches/tongji.patch": {
+      "source_sha256": "fb409fbe93e8249c57f1434701822d4b81a5e1b121e883b56d7b5e059d89dd13",
+      "git_blob_sha": "9f4c8317165cbc961c9ece292203d3f2236c8a0e",
+      "jetson_sha256": "fb409fbe93e8249c57f1434701822d4b81a5e1b121e883b56d7b5e059d89dd13",
+      "modified_for_jetson": false
+    },
+    "third_party/patches/vision.patch": {
+      "source_sha256": "881952517aa158ebdf13479684e44f3150b3a8204e5c77bc21413ec8e63c4963",
+      "git_blob_sha": "213c3dfd84c6296537cdb3a8af80c91f26b90f34",
+      "jetson_sha256": "881952517aa158ebdf13479684e44f3150b3a8204e5c77bc21413ec8e63c4963",
+      "modified_for_jetson": false
+    }
+  },
+  "target": "Jetson Orin NX 16GB / aarch64 / Ubuntu 22.04 / ROS2 Humble",
+  "native_target_build_verified": false,
+  "native_target_camera_verified": false,
+  "added_files": {
+    ".gitignore": {
+      "sha256": "3de0c22bfbeb687d3dae5d528fac2faf4df43f3ed9f87157ac3411116b87f908"
+    },
+    "README.md": {
+      "sha256": "33c357c0e9e42bbae4a49430966e8f22d90c206c5d0131a3213c50a0b6a7051a"
+    },
+    "jetson/build.sh": {
+      "sha256": "1b6c6d81770d2cb20f8d9f3c9d2466f69d89776ecf8a66e9c23c8ca2c51e8372"
+    },
+    "jetson/check_environment.py": {
+      "sha256": "4b49b6e05adb342022debe09186c2866d688c95635f0347dddb4f26df0c6ceb7"
+    },
+    "jetson/configure_galaxy.py": {
+      "sha256": "201b4e94caed4d796a27e84b024da7466c6751bdf1898ab96c73fe419d5d35ea"
+    },
+    "jetson/install_dependencies.sh": {
+      "sha256": "011b7956bd2ad6e555bd660f4faae73e3c6d3445fbc5db38578317b13bcab5f7"
+    },
+    "logs/2026-12-01_20-33-15.log": {
+      "sha256": "4f04081939db29e54162de4f18ac9b0f911ff7eff88edaf2bc273e7dfa0f0012"
+    },
+    "scripts/env.sh": {
+      "sha256": "94bf08d17b85d06778e40218e6a75d2a974a6c9e1167cfa27ecd8b83c004322d"
+    },
+    "tests/test_jetson_setup.py": {
+      "sha256": "6c4b5ff13c2b6eb912b76eea96ec32337b130a58bdecc8bedc5ea5b1cde54bb9"
+    },
+    "third_party/patches/jetson-port.patch": {
+      "sha256": "5ffb4781766111b57c19ef5a46c5be3c6872369731bac1903131618b8d65f4c2"
+    },
+    "verification/HOST_VALIDATION.json": {
+      "sha256": "c1124580a869ffb7373ac1e5f9bfbfa5f9c9989cfaf6b9b2d3fc5b30598e0d6a"
+    },
+    "verification/build.log": {
+      "sha256": "76dd8b00ea38df5d1669fa3b1bef98ae709b2187da7c67aa3212b46565cdd849"
+    },
+    "verification/core-tests.log": {
+      "sha256": "c30c49ad68739a42bf193c65889fe0a37c5c513f51cec9f9dbb97293231379fe"
+    },
+    "verification/ctest.log": {
+      "sha256": "9032c1b09964a109465409b7b133fc9f2a0495e11736a49265aad3a9ebb727c8"
+    },
+    "verification/python-tests.log": {
+      "sha256": "afc65104db8690e494c168df0c72cf5b52fdfae3ac7f2475591d74d90e8c50a1"
+    }
+  },
+  "port_notes": [
+    "Traditional phone profile defaults to OpenCV DNN CPU with OpenVINO disabled.",
+    "SQPNP and the radius=0 single-plate point model are preserved.",
+    "Frame rate and state validity policies are unchanged.",
+    "Original source_files hashes identify the source snapshot; jetson_sha256 identifies the shipped port."
+  ]
+}
