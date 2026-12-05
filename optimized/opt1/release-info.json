@@ -1,0 +1,10 @@
+{
+  "tag": "v0.6.0-jetson-opt.1",
+  "repository": "lishen3/sentry-navigation-jetson",
+  "archive": "sentry-navigation-0.6.0-jetson-optimized.tar.gz",
+  "bytes": 452677404,
+  "sha256": "bd4ed91432c3f50ac66b5bbd49c769f29597df7c32259a1a5024545d96cd2eb2",
+  "prerelease": true,
+  "target_compiled": false,
+  "target_run": false
+}

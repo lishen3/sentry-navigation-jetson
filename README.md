@@ -1,5 +1,11 @@
 # 哨兵导航定位 0.6.0 · Jetson Orin NX 16GB 仿真包
 
+## 独立优化版 opt.1（2026-12-06）
+
+**[下载优化版完整包](https://github.com/lishen3/sentry-navigation-jetson/releases/tag/v0.6.0-jetson-opt.1)** · [优化版说明](optimized/opt1/README.md)
+
+自动路线无窗口、相机成像关闭、OpenMP被动等待、监测避免地图解码、核心录包；雷达参数、物理、控制与0.22秒门限不变。尚未在Jetson实跑，标记为预发布。原版下载与手机视觉源码继续保留，下面原版说明不变。
+
 面向 **Jetson Orin NX 16GB** 的完整 Gazebo 仿真源码迁移包，包含地图、模型、Point-LIO 定位、重定位、Nav2 和源码依赖。先在 Jetson 上跑仿真，无需连接真实雷达、IMU 或底盘。
 
 **[下载完整安装包](https://github.com/lishen3/sentry-navigation-jetson/releases/tag/v0.6.0-jetson.1)** · [详细部署说明](docs/README_JETSON.md) · [许可与来源](LICENSE.md)

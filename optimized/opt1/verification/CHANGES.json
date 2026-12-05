@@ -1,0 +1,65 @@
+{
+  "original_2370_files_unchanged": true,
+  "no_hardlinked_files": true,
+  "changed_original_files": [
+    {
+      "path": "README.md",
+      "baseline_sha256": "ceca749aec1ec0eeb44379ad8b4d11dd8f468943a9515c082507781ee716c045",
+      "optimized_sha256": "e899b11052ca87f95ed314587592592ac6b8957206bde8967a54ed6b60d5a73e"
+    },
+    {
+      "path": "README_JETSON.md",
+      "baseline_sha256": "ceca749aec1ec0eeb44379ad8b4d11dd8f468943a9515c082507781ee716c045",
+      "optimized_sha256": "e899b11052ca87f95ed314587592592ac6b8957206bde8967a54ed6b60d5a73e"
+    },
+    {
+      "path": "scripts/run_session.sh",
+      "baseline_sha256": "f49d80bb2db66ad17ca9b393f2a685182597309755aab9c160a73e2dd85ad772",
+      "optimized_sha256": "958bc6c7e4708f65365465bc434c61f9b4ada3010ebdde8ccb75dd4f26e98cc4"
+    },
+    {
+      "path": "jetson/run_sim.sh",
+      "baseline_sha256": "a5793cacb6a34bf9bb55973deda9b287e188101a419ec85b420ba667617c817e",
+      "optimized_sha256": "7f59e6657334e937df8404484799a8d7cb2f3334cd62e1426e9fc2559bfbde04"
+    },
+    {
+      "path": "jetson/HOST_VALIDATION.json",
+      "baseline_sha256": "832e6210bfe22f749306b9a580b40090613527da7f5433d8bad73a51fc38064e",
+      "optimized_sha256": "357602930c1eedcfe8289b7b41f85b5b99b536cd219e6e07c6e76ad3e203930c"
+    },
+    {
+      "path": "src/icd27_sentry-20261029/icd2027sentry_navigation_monitor/icd2027sentry_navigation_monitor/monitor.py",
+      "baseline_sha256": "beee37c54aa068128032140b550d0809aabbc77a70ac2fd9f145ad152dcfd1e2",
+      "optimized_sha256": "8d9166da26dd473dc73cebe6591635eee1a2414b0875cac3c5f2f760ee3506ad"
+    },
+    {
+      "path": "src/icd27_sentry-20261029/tools/route_bag_diagnostics.py",
+      "baseline_sha256": "4f1f473629dc57a0e532dddf82e4a142ba2aefa3f3aa4247babbddda0f686fc0",
+      "optimized_sha256": "3450d60c03df01767646ecdbc594d1301cd9f958fe5e38cf2e4f2f77b126e1c4"
+    },
+    {
+      "path": "src/icd27_sentry-20261029/tools/sentry_vm_simulation.sh",
+      "baseline_sha256": "83c3204b5f3781557972ba078fa8256b1a3616df1c623cd9533bd2c0fad0a36f",
+      "optimized_sha256": "ecbaa4bdbde1ac092b0e896ac21f56260622279d0e892bae2c5725891a534a06"
+    },
+    {
+      "path": "src/icd27_sentry-20261029/external/icd2027sentry_gazebo_simulator/icd2027sentry_gazebo_simulator/launch/spawn_robots.launch.py",
+      "baseline_sha256": "37c900c5992d61e22df187ff9ec9b65b163bc45ec848c93184072a93b76618d1",
+      "optimized_sha256": "f86a81b5556d8d4dfd5fff76c1aa4eb60b1a831ed28eab472873162fd963c088"
+    }
+  ],
+  "added_files": [
+    "jetson/optimization/BASELINE_SHA256.json",
+    "jetson/optimization/LOCAL_BENCHMARK.json",
+    "jetson/optimization/OPTIMIZATION_VERSION",
+    "jetson/optimization/RECORDING_PAYLOAD_INVENTORY.json",
+    "jetson/optimization/VALIDATION.json",
+    "jetson/optimization/benchmark_local.py",
+    "jetson/optimization/fixtures/formal060_robot.sdf",
+    "jetson/optimization/rejected_sqlite.yaml",
+    "jetson/optimization/test_optimization.py",
+    "jetson/runtime_env.sh",
+    "src/icd27_sentry-20261029/external/icd2027sentry_gazebo_simulator/icd2027sentry_gazebo_simulator/launch/sentry_render_profile.py",
+    "src/icd27_sentry-20261029/tools/jetson_recording_profile.py"
+  ]
+}

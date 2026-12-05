@@ -1,0 +1,21 @@
+{
+  "scope": "Offline payload inventory of formal lap 1; estimates omitted serialized bytes, not measured runtime speedup",
+  "source": "/home/piaosen/文档/ChatGPT/shaobing/sentry_navigation_project/evidence/release_v0.6.0_five_20261201/validation_after_recoil_evidence_fix/lap_01/sessions/run_20261201_165811_d227_5KAMQ5",
+  "all_serialized_bytes": 3479462772,
+  "core_omitted_topics": {
+    "/red_standard_robot1/cloud_registered": {
+      "messages": 1276,
+      "bytes": 45984896
+    },
+    "/red_standard_robot1/registered_scan": {
+      "messages": 1276,
+      "bytes": 45979792
+    },
+    "/red_standard_robot1/sensor_scan": {
+      "messages": 1276,
+      "bytes": 45990000
+    }
+  },
+  "core_omitted_serialized_bytes": 137954688,
+  "omitted_payload_fraction": 0.039648272460378546
+}

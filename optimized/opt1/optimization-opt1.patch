@@ -1,0 +1,238 @@
+--- a/jetson/run_sim.sh
++++ b/jetson/run_sim.sh
+@@ -3,10 +3,31 @@
+ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+ mode=${1:-manual}
+ if [[ $# -gt 0 ]]; then shift; fi
+-case "$mode" in manual|route|check) ;; *) echo '用法：bash jetson/run_sim.sh manual|route|check [ROS_DOMAIN_ID] [原入口选项]' >&2; exit 2;; esac
++case "$mode" in manual|route|check) ;; *) echo '用法：bash jetson/run_sim.sh manual|route|check [ROS_DOMAIN_ID] [--ui=none|rviz|full] [--camera=on|off] [--recording=core|full] [原入口选项]' >&2; exit 2;; esac
+ if [[ "$mode" == check ]]; then exec bash "$root/jetson/check_environment.sh" --run; fi
++source "$root/jetson/runtime_env.sh"
++# Manual mode retains RViz for Nav2 Goal; automatic routes need no windows.
++ui=none
++[[ "$mode" != manual ]] || ui=rviz
++forward=()
++for option in "$@"; do
++  case "$option" in
++    --ui=none|--ui=rviz|--ui=full) ui=${option#*=} ;;
++    --camera=on) export SENTRY_RENDER_CAMERA=1 ;;
++    --camera=off) export SENTRY_RENDER_CAMERA=0 ;;
++    --recording=core|--recording=full) export SENTRY_RECORDING_PROFILE=${option#*=} ;;
++    --headless) ui=none ;;
++    --ui=*|--camera=*|--recording=*) echo "无效选项：$option" >&2; exit 2 ;;
++    *) forward+=("$option") ;;
++  esac
++done
++set -- "${forward[@]}"
+ check=--run
+-for option in "$@"; do [[ "$option" != --headless ]] || check=--headless; done
++case "$ui" in
++  none) check=--headless; set -- "$@" --headless ;;
++  rviz) set -- "$@" --server-only ;;
++esac
++printf 'Jetson优化副本：UI=%s，相机成像=%s，录包=%s，OMP_WAIT_POLICY=%s\n' "$ui" "$SENTRY_RENDER_CAMERA" "$SENTRY_RECORDING_PROFILE" "$OMP_WAIT_POLICY"
+ bash "$root/jetson/check_environment.sh" "$check"
+ export SENTRY_WORKSPACE="$root" SENTRY_ROUTE_PROFILE=fine SENTRY_SIM_PROFILE=navigation
+ export SENTRY_GPU=auto SENTRY_VM_COMPAT=0
+--- /dev/null
++++ b/jetson/runtime_env.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env bash
++# Only alter waiting policy, never registration threads, accuracy or rates.
++export OMP_WAIT_POLICY="${OMP_WAIT_POLICY:-PASSIVE}"
++export GOMP_SPINCOUNT="${GOMP_SPINCOUNT:-0}"
++export SENTRY_RENDER_CAMERA="${SENTRY_RENDER_CAMERA:-0}"
++export SENTRY_HEADLESS_RENDERING="${SENTRY_HEADLESS_RENDERING:-1}"
++export SENTRY_RECORDING_PROFILE="${SENTRY_RECORDING_PROFILE:-core}"
+--- a/scripts/run_session.sh
++++ b/scripts/run_session.sh
+@@ -27,6 +27,7 @@
+   --route-goals=PATH  自动入口使用 JSON 固定目标列表（逐点停车），不使用默认七目标。
+   --prep-behavior-tree=PATH  仅第一个（准备）目标使用指定的 BT XML。
+   --headless         自动复测使用无界面 Gazebo/Nav2，传感器和物理模型保持不变。
++  --server-only      关闭 Gazebo 窗口，保留 RViz 以手动下发目标。
+   --sensor-localization  使用 Point-LIO 和 small_gicp，关闭真值和固定 map→odom。
+   --rolling-tunnel-entry  使用边走边降的入洞策略做仿真对照。
+   --manual           只启动 Gazebo、导航和 RViz，不发送多目标路线。
+@@ -50,6 +51,7 @@
+ shadow_sweep=0
+ exit_after_test=0
+ headless=0
++server_only=0
+ continuous_manifest=""
+ route_goals=""
+ prep_behavior_tree=""
+@@ -65,6 +67,7 @@
+         --check) check_only=1 ;;
+         --exit-after-test) exit_after_test=1 ;;
+         --headless) headless=1 ;;
++        --server-only) server_only=1 ;;
+         --tunnel-geometry=*) geometry_override="${argument#*=}" ;;
+         --navigation-params=*) navigation_override="${argument#*=}" ;;
+         --continuous-route=*) continuous_manifest="${argument#*=}" ;;
+@@ -181,6 +184,7 @@
+     navigation_mode=navigation-headless
+     printf '自动复测：无界面运行，传感器和物理模型保持一致。\n'
+ fi
++if (( server_only )); then gazebo_mode=gazebo-headless; fi
+ 
+ # Manual and route launchers both start a Gazebo clock for this domain.
+ # Keep the lock on the launcher, so exiting it releases the domain for the next run.
+@@ -215,6 +219,8 @@
+     printf 'ROS_LOG_DIR=%q\n' "$ROS_LOG_DIR"
+     printf 'SENTRY_ROUTE_PROFILE=%q\n' "$route_profile"
+     printf 'HEADLESS=%s\nMANUAL_MODE=%s\nROLLING_TUNNEL_ENTRY=%s\n' "$headless" "$manual" "$rolling_tunnel_entry"
++    printf 'GAZEBO_SERVER_ONLY=%s\nSENTRY_RENDER_CAMERA=%s\nOMP_WAIT_POLICY=%s\nGOMP_SPINCOUNT=%s\n' "$server_only" "${SENTRY_RENDER_CAMERA:-1}" "${OMP_WAIT_POLICY:-default}" "${GOMP_SPINCOUNT:-default}"
++    printf 'SENTRY_RECORDING_PROFILE=%s\n' "${SENTRY_RECORDING_PROFILE:-full}"
+     printf 'USE_SIM_GROUND_TRUTH=%s\nALLOW_GROUND_TRUTH_FALLBACK=False\n' "$truth"
+ } > "$run_dir/session.env"
+ 
+--- /dev/null
++++ b/src/icd27_sentry-20261029/external/icd2027sentry_gazebo_simulator/icd2027sentry_gazebo_simulator/launch/sentry_render_profile.py
+@@ -0,0 +1,27 @@
++"""Disable camera rendering without touching any geometry or other sensors."""
++import copy
++import xml.etree.ElementTree as ET
++
++
++def camera_enabled(value):
++    if value not in ("0", "1"):
++        raise ValueError("SENTRY_RENDER_CAMERA must be 0 or 1")
++    return value == "1"
++
++
++def configure_robot(robot_xml, enabled):
++    if enabled:
++        return robot_xml
++    model = ET.fromstring(robot_xml)
++    for parent in model.iter():
++        for child in list(parent):
++            if child.tag == "sensor" and child.get("type") == "camera":
++                parent.remove(child)
++    return ET.tostring(model, encoding="unicode")
++
++
++def configure_bridge(config, enabled):
++    if enabled:
++        return copy.deepcopy(config)
++    return [copy.deepcopy(row) for row in config
++            if "/front_industrial_camera/" not in row.get("ros_topic_name", "")]
+--- a/src/icd27_sentry-20261029/external/icd2027sentry_gazebo_simulator/icd2027sentry_gazebo_simulator/launch/spawn_robots.launch.py
++++ b/src/icd27_sentry-20261029/external/icd2027sentry_gazebo_simulator/icd2027sentry_gazebo_simulator/launch/spawn_robots.launch.py
+@@ -13,6 +13,7 @@
+ # limitations under the License.
+ 
+ import os
++import importlib.util
+ from pathlib import Path
+ import xml.etree.ElementTree as ET
+ 
+@@ -25,6 +26,11 @@
+ from nav2_common.launch import ReplaceString
+ from sdformat_tools.urdf_generator import UrdfGenerator
+ from xmacro.xmacro4sdf import XMLMacro4sdf
++
++_render_spec = importlib.util.spec_from_file_location(
++    "sentry_render_profile", Path(__file__).with_name("sentry_render_profile.py"))
++_render_profile = importlib.util.module_from_spec(_render_spec)
++_render_spec.loader.exec_module(_render_profile)
+ 
+ 
+ def add_cad_board_tf_frame(robot_xml, robot_urdf_xml):
+@@ -102,14 +108,23 @@
+                     sensor.find("camera/image/height").text = "720"
+             robot_xml = ET.tostring(model, encoding="unicode")
+ 
++        render_camera = _render_profile.camera_enabled(os.environ.get("SENTRY_RENDER_CAMERA", "1"))
++        robot_xml = _render_profile.configure_robot(robot_xml, render_camera)
++
+         # Generate URDF from SDF
+         urdf_generator = UrdfGenerator()
+         urdf_generator.parse_from_sdf_string(robot_xml)
+         robot_urdf_xml = add_cad_board_tf_frame(robot_xml, urdf_generator.to_string())
+ 
+         # replace the <robot_name> in the bridge config file
++        active_bridge_config = bridge_config
++        if not render_camera:
++            active_bridge_config = str(Path(launch_config.log_dir) / (robot["name"] + ".bridge.yaml"))
++            with open(bridge_config) as stream:
++                bridge_rows = _render_profile.configure_bridge(yaml.safe_load(stream), False)
++            Path(active_bridge_config).write_text(yaml.safe_dump(bridge_rows, sort_keys=False))
+         aft_replace_ros_bridge_params = ReplaceString(
+-            source_file=bridge_config,
++            source_file=active_bridge_config,
+             replacements={"<robot_name>": robot["name"]},
+         )
+ 
+--- a/src/icd27_sentry-20261029/icd2027sentry_navigation_monitor/icd2027sentry_navigation_monitor/monitor.py
++++ b/src/icd27_sentry-20261029/icd2027sentry_navigation_monitor/icd2027sentry_navigation_monitor/monitor.py
+@@ -100,8 +100,9 @@
+                 self.TYPES[topic], topic,
+                 lambda msg, name=topic: self._receive(name, msg),
+                 qos,
+-                # These watches only count arrivals; avoid decoding large clouds.
+-                raw=self.TYPES[topic] is PointCloud2,
++                # Clouds and full costmaps only need arrival accounting.
++                # Keep JointState typed: its lift-joint validity is checked below.
++                raw=self.TYPES[topic] in (PointCloud2, Costmap),
+             ))
+         self._diagnostics = self.create_publisher(DiagnosticArray, "/diagnostics", 10)
+         self._health = self.create_publisher(String, "sentry/navigation_health", 10)
+--- /dev/null
++++ b/src/icd27_sentry-20261029/tools/jetson_recording_profile.py
+@@ -0,0 +1,12 @@
++"""Explicit recording scope. Live consumers and raw sensor data are untouched."""
++
++DERIVED_CLOUDS = frozenset(("cloud_registered", "registered_scan", "sensor_scan"))
++
++
++def recording_topics(all_topics, profile):
++    if profile == "full":
++        return list(all_topics), []
++    if profile != "core":
++        raise ValueError("SENTRY_RECORDING_PROFILE must be core or full")
++    return ([topic for topic in all_topics if topic not in DERIVED_CLOUDS],
++            [topic for topic in all_topics if topic in DERIVED_CLOUDS])
+--- a/src/icd27_sentry-20261029/tools/route_bag_diagnostics.py
++++ b/src/icd27_sentry-20261029/tools/route_bag_diagnostics.py
+@@ -51,9 +51,12 @@
+ 
+ def prepare(run, robot):
+     import yaml
++    from jetson_recording_profile import recording_topics
+     run.mkdir(parents=True, exist_ok=True)
++    profile = os.environ.get("SENTRY_RECORDING_PROFILE", "full")
++    selected_topics, omitted_topics = recording_topics(TOPICS, profile)
+     topics = ["/clock", "/rosout", "/tf", "/tf_static"]
+-    topics += [f"/{robot}/{name}" for name in TOPICS]
++    topics += [f"/{robot}/{name}" for name in selected_topics]
+     (run / "rosbag_topics.txt").write_text("\n".join(topics) + "\n")
+     static_qos = dict(history="keep_last", depth=100, reliability="reliable",
+                       durability="transient_local")
+@@ -84,6 +87,11 @@
+         "model_identity": model_identity,
+         "schema": 1, "robot": robot, "domain_id": os.environ.get("ROS_DOMAIN_ID"),
+         "bag": str(run / "bag"), "topics": topics,
++        "recording_profile": profile,
++        "omitted_derived_cloud_topics": [f"/{robot}/{name}" for name in omitted_topics],
++        "full_topic_list_requested": profile == "full",
++        "render_camera_enabled": os.environ.get("SENTRY_RENDER_CAMERA", "1") == "1",
++        "baseline_gui_camera_and_recording_requested": profile == "full" and os.environ.get("SENTRY_RENDER_CAMERA", "1") == "1" and environment.get("HEADLESS") == "0" and environment.get("GAZEBO_SERVER_ONLY", "0") == "0",
+         "storage_time": "system receipt time; original /clock is recorded",
+         "analysis_time": "ROS receipt time mapped by /clock; source headers retained separately",
+         "truth_usage": "passive offline comparison only",
+--- a/src/icd27_sentry-20261029/tools/sentry_vm_simulation.sh
++++ b/src/icd27_sentry-20261029/tools/sentry_vm_simulation.sh
+@@ -73,7 +73,11 @@
+     exec ros2 launch icd2027sentry_gazebo_simulator icd2027sentry_bringup_sim.launch.py gz_args:=-r "$@" ;;
+   gazebo-headless)
+     shift
+-    exec ros2 launch icd2027sentry_gazebo_simulator icd2027sentry_bringup_sim.launch.py 'gz_args:=-s -r' "$@" ;;
++    headless_args='-s -r'
++    if [[ "${SENTRY_HEADLESS_RENDERING:-0}" == 1 ]]; then
++      headless_args+=' --headless-rendering'
++    fi
++    exec ros2 launch icd2027sentry_gazebo_simulator icd2027sentry_bringup_sim.launch.py "gz_args:=$headless_args" "$@" ;;
+   navigation-headless)
+     shift
+     exec ros2 launch icd2027sentry_nav_bringup icd2027sentry_navigation_simulation.launch.py world:=rmul_2027 slam:=False use_rviz:=False "$@" ;;

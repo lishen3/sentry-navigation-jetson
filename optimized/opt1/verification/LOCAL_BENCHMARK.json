@@ -1,0 +1,103 @@
+{
+  "scope": "x86 host subsystem microbenchmarks; no GPU/Jetson/full-route measurements",
+  "openmp_wait": {
+    "default_wait": {
+      "wall_seconds": 4.00671,
+      "cpu_seconds": 0.959173,
+      "output": 53631000.0
+    },
+    "passive_wait": {
+      "wall_seconds": 4.00783,
+      "cpu_seconds": 0.006277,
+      "output": 53631000.0
+    }
+  },
+  "monitor_costmap_decode": {
+    "messages": 300,
+    "payload_bytes": 748920,
+    "typed_baseline": {
+      "wall_seconds": 0.06983167699945625,
+      "cpu_seconds": 0.069732398,
+      "arrivals": 300
+    },
+    "raw_arrival_only": {
+      "wall_seconds": 1.0238996765110642e-05,
+      "cpu_seconds": 1.0229000000000488e-05,
+      "arrivals": 300
+    }
+  },
+  "sqlite_recording": [
+    {
+      "baseline": {
+        "wall_seconds": 0.13894488400546834,
+        "cpu_seconds": 0.13895234500000003,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 4096,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      },
+      "optimized": {
+        "wall_seconds": 0.17565420400205767,
+        "cpu_seconds": 0.17566258300000004,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 32768,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      }
+    },
+    {
+      "optimized": {
+        "wall_seconds": 0.17603183000028366,
+        "cpu_seconds": 0.17602805799999988,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 32768,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      },
+      "baseline": {
+        "wall_seconds": 0.24246738399961032,
+        "cpu_seconds": 0.24245029699999998,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 4096,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      }
+    },
+    {
+      "baseline": {
+        "wall_seconds": 0.13559348299895646,
+        "cpu_seconds": 0.13559543699999987,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 4096,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      },
+      "optimized": {
+        "wall_seconds": 0.18010973800119245,
+        "cpu_seconds": 0.17991857700000002,
+        "messages": 192,
+        "serialized_bytes_per_message": 960137,
+        "page_size": 32768,
+        "all_payloads_and_timestamps_equal": true,
+        "sqlite_integrity": "ok",
+        "benchmark_cache_bytes": 0,
+        "production_cache_bytes": 67108864
+      }
+    }
+  ]
+}

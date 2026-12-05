@@ -1,0 +1,22 @@
+{
+  "variant": "0.6.0-jetson-opt.1",
+  "date_local": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "base": "v0.6.0 / v0.6.0-jetson.1",
+  "new_regressions_passed": 15,
+  "existing_health_tests_passed": 3,
+  "python_parse_all_sources": true,
+  "modified_shell_syntax_passed": true,
+  "host_overlay_packages_built": [
+    "icd2027sentry_gazebo_simulator",
+    "icd2027sentry_navigation_monitor"
+  ],
+  "host_build_underlay": "Existing x86 development install; all outputs under /tmp/sentry_opt_build and /tmp/sentry_opt_install; original sources untouched",
+  "installed_launch_argument_enumeration_passed": true,
+  "model_equivalence": "Formal generated SDF: only camera sensor removed; all other elements canonical-equal",
+  "target_compiled": false,
+  "target_run": false,
+  "GPU_available_in_tool_environment": false,
+  "new_formal_route_qualification": false,
+  "performance_claim": "Only local microbenchmarks and offline payload inventory. No measured Jetson/full-simulation speedup."
+}
